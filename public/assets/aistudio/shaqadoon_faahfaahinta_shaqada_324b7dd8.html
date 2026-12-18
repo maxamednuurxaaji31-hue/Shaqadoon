@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="so"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaqadoon — Faahfaahinta Shaqada &amp; Codsiga</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F2547',
+        'amber': '#F59E0B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#0F2547',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF0FF',
+        'light-on-primary-container': '#031B3D',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#2A1700',
+        'light-accent-container': '#FFEEDE',
+        'light-on-accent-container': '#472A00',
+        'light-surface': '#FDFCFF',
+        'light-surface-container-low': '#F4F7FC',
+        'light-surface-container': '#EAF1FF',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#75777F',
+        'light-outline-variant': '#C5C6CF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#B3C7F1',
+        'dark-on-primary': '#031B3D',
+        'dark-primary-container': '#1C3053',
+        'dark-on-primary-container': '#D7E2FF',
+        'dark-accent': '#FFB95F',
+        'dark-on-accent': '#2A1700',
+        'dark-accent-container': '#653E00',
+        'dark-on-accent-container': '#FFDDB8',
+        'dark-surface': '#0B1C30',
+        'dark-surface-container-low': '#12253E',
+        'dark-surface-container': '#213145',
+        'dark-surface-container-highest': '#38485D',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-variant': '#C5C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell (Exact Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-[72px] flex items-center justify-between gap-gutter-lg">
+        <a href="../shaqadoon-home/ShaqadoonHome.html" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-light-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">work</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tracking-tight">Shaqadoon</span>
+        </a>
+
+        <nav aria-label="Hagidda guud" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../shaqadoon-home/ShaqadoonHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary border-b-2 border-light-accent pb-gutter-xs">Shaqooyinka</a>
+          <a href="../companies/Companies.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Shirkadaha</a>
+          <a href="../cv-tips/CvTips.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Talooyinka CV</a>
+          <a href="../applicant-dashboard/ApplicantDashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Codsiyadayda</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../applicant-dashboard/ApplicantDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Soo Gal</span>
+          </a>
+
+          <a href="#apply-form-card" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded bg-light-accent text-light-on-accent font-label text-label-lg transition-opacity duration-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Soo Geli CV</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface-container-low">
+      <!-- Navy Header Band -->
+      <section class="bg-light-primary text-light-on-primary py-gutter-xl">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-md">
+          <a href="../shaqadoon-home/ShaqadoonHome.html" class="inline-flex items-center gap-gutter-xs self-start text-light-primary-container hover:text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Ku laabo liiska shaqooyinka</span>
+          </a>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-14 h-14 rounded-md bg-light-accent text-light-on-accent flex items-center justify-center font-headline text-headline-md shrink-0">D</div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary text-balance">Full-Stack Software Engineer</h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-primary-container">Dahabshiil Digital • Hargeysa • Waqti Buuxa</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <div class="px-gutter-md py-gutter-sm rounded bg-light-surface text-light-on-surface">
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Mushaharka</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">$1,600 - $2,200 / bishii</span>
+              </div>
+              <div class="px-gutter-md py-gutter-sm rounded bg-light-accent-container text-light-on-accent-container">
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm">Dhammaadka Codsiga</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">30 Dis 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detail Content + Sticky Application Form -->
+      <section class="py-gutter-xl">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 7 Cols: Job Description -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <article class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ku saabsan shaqada</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Dahabshiil Digital waxay raadinaysaa Full-Stack Software Engineer khibrad leh oo ku soo biira kooxda horumarinta adeegyada maaliyadda dhijitaalka ah ee Hargeysa. Waxaad ka shaqayn doontaa nidaamyo casri ah oo u adeega kumanaan macaamiil ah maalin kasta.
+              </p>
+            </article>
+
+            <article class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Waajibaadka shaqada</h2>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Dhisidda iyo dayactirka API-yada iyo adeegyada backend-ka iyadoo la adeegsanayo Node.js ama Go.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Horumarinta bogagga webka ee degdegga ah (React / TypeScript) iyadoo la raacayo nidaamka naqshadda.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md">Xaqiijinta amniga xogta, tijaabinta koodhka (automated testing), iyo la shaqaynta kooxda naqshadeynta.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Shuruudaha laga rabo</h2>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-accent mt-0.5" aria-hidden="true">star</span>
+                  <span data-design-text-token="body-md">Ugu yaraan 3 sano oo khibrad ah dhanka Full-Stack Software Engineering.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-accent mt-0.5" aria-hidden="true">star</span>
+                  <span data-design-text-token="body-md">Aqoon qoto dheer oo ku saabsan PostgreSQL, REST APIs, iyo Git.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-accent mt-0.5" aria-hidden="true">star</span>
+                  <span data-design-text-token="body-md">Xirfad wada-shaqeyn wanaagsan oo Af-Soomaali iyo Ingiriisi ah.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Right 5 Cols: Full Application Form -->
+          <aside id="apply-form-card" class="lg:col-span-5 p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Foomka Codsiga Shaqada</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Codso Shaqadan Hadda</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Buuxi xogtaada hoose si toos ahna ugu dir Dahabshiil Digital.</p>
+            </div>
+
+            <form id="detail-apply-form" onsubmit="submitDetailApply(event)" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="full-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Magacaaga oo buuxa</label>
+                <input id="full-name" type="text" required placeholder="Axmed Maxamed Cali" class="rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="email" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Iimaylka</label>
+                  <input id="email" type="email" required placeholder="axmed@example.so" class="rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="phone" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Telefoonka</label>
+                  <input id="phone" type="tel" required placeholder="+252 63 400 0000" class="rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="cv-upload" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Soo geli CV-gaaga (PDF)</label>
+                <label for="cv-upload" class="p-gutter-md rounded border border-dashed border-light-outline bg-light-surface-container-low flex flex-col items-center gap-gutter-xs cursor-pointer hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">cloud_upload</span>
+                  <span id="cv-file-name" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Guji halkan si aad u doorato faylka PDF</span>
+                  <input id="cv-upload" type="file" accept=".pdf,.doc,.docx" class="sr-only" onchange="updateFileName(this)">
+                </label>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="cover-note" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Farriin kooban (Ikhtiyaari)</label>
+                <textarea id="cover-note" rows="3" placeholder="Sheeg sababta aad ugu habboon tahay booskan..." class="rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary"></textarea>
+              </div>
+
+              <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-accent text-light-on-accent font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+                <span data-design-text-token="label-lg">Dir Codsiga Shaqada</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              </button>
+            </form>
+
+            <div id="detail-apply-success" hidden class="p-gutter-md rounded bg-light-primary-container text-light-on-primary-container flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-success mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Codsigaaga waa la diray!</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Waxaad ka arki kartaa xaaladda codsigaaga bogga Codsiyadayda.</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Shell (Exact Parity) -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container py-gutter-xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px] text-light-on-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">work</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">Shaqadoon</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container max-w-md">
+            Madal casri ah oo isku xirta xirfadlayaasha Soomaaliyeed iyo shirkadaha ugu waaweyn dalka iyo dibadda.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-accent">Shaqo-doonayaasha</h4>
+          <a href="../shaqadoon-home/ShaqadoonHome.html" data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary">Raadi Shaqooyin</a>
+          <a href="../companies/Companies.html" data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary">Shirkadaha</a>
+          <a href="../cv-tips/CvTips.html" data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary">Diyaarinta CV-ga</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-accent">Xiriirka</h4>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container">xiriir@shaqadoon.so</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container">Muqdisho • Hargeysa • Garoowe</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container pt-gutter-xs">© 2026 Shaqadoon</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function updateFileName(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('cv-file-name').textContent = input.files[0].name;
+      }
+    }
+    function submitDetailApply(e) {
+      e.preventDefault();
+      document.getElementById('detail-apply-form').hidden = true;
+      document.getElementById('detail-apply-success').hidden = false;
+    }
+  </script>
+
+
+</body></html>

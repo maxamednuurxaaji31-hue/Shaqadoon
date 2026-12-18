@@ -1,0 +1,712 @@
+<!DOCTYPE html><html lang="so"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaqadoon — Bogga Hore &amp; Raadinta Shaqooyinka</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F2547',
+        'amber': '#F59E0B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#0F2547',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECF0FF',
+        'light-on-primary-container': '#031B3D',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#2A1700',
+        'light-accent-container': '#FFEEDE',
+        'light-on-accent-container': '#472A00',
+        'light-surface': '#FDFCFF',
+        'light-surface-container-low': '#F4F7FC',
+        'light-surface-container': '#EAF1FF',
+        'light-surface-container-highest': '#E1E2EB',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#75777F',
+        'light-outline-variant': '#C5C6CF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#B3C7F1',
+        'dark-on-primary': '#031B3D',
+        'dark-primary-container': '#1C3053',
+        'dark-on-primary-container': '#D7E2FF',
+        'dark-accent': '#FFB95F',
+        'dark-on-accent': '#2A1700',
+        'dark-accent-container': '#653E00',
+        'dark-on-accent-container': '#FFDDB8',
+        'dark-surface': '#0B1C30',
+        'dark-surface-container-low': '#12253E',
+        'dark-surface-container': '#213145',
+        'dark-surface-container-highest': '#38485D',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-variant': '#C5C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-[72px] flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-light-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">work</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tracking-tight">Shaqadoon</span>
+        </a>
+
+        <nav aria-label="Hagidda guud" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#shaqooyinka" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary border-b-2 border-light-accent pb-gutter-xs">Shaqooyinka</a>
+          <a href="#qeybaha" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Qeybaha</a>
+          <a href="#shirkadaha" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Shirkadaha</a>
+          <a href="#talooyin" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Talooyinka CV</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Soo Gal</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openQuickApply(&#39;Codsiga Guud (CV)&#39;, &#39;Shaqadoon&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded bg-light-accent text-light-on-accent font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Soo Geli CV</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Search-First Split Hero (Navy Ground) -->
+      <section class="bg-light-primary text-light-on-primary py-gutter-xl md:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-light-accent-container text-light-on-accent-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">340+ shaqo oo la hubiyay maanta</span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+                Hel shaqada kuu qalanta, si fudud u codso.
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-primary-container max-w-prose text-pretty">
+                Ka baar fursadaha shaqo ee ugu dambeeyay ee ka furan Muqdisho, Hargeysa, Garoowe, Kismaayo iyo shaqooyinka fog (Remote).
+              </p>
+            </div>
+
+            <!-- COMPONENT: searchbar-standard -->
+            <form id="hero-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-xs w-full p-gutter-xs rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center flex-1 px-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+                <input id="search-keyword" type="search" aria-label="Raadi magaca shaqada ama shirkadda" placeholder="Raadi shaqo, xirfad, ama shirkad..." class="w-full bg-transparent border-0 text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-lg focus:ring-0 py-gutter-sm">
+              </div>
+              <div class="hidden sm:block w-[1px] h-7 bg-light-outline-variant"></div>
+              <div class="flex items-center px-gutter-sm sm:w-44">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant mr-gutter-xs" aria-hidden="true">location_on</span>
+                <select id="search-city" aria-label="Dooro magaalada" class="w-full bg-transparent border-0 text-light-on-surface font-body text-body-md focus:ring-0 py-gutter-sm pr-gutter-lg">
+                  <option value="all">Dhammaan</option>
+                  <option value="Muqdisho">Muqdisho</option>
+                  <option value="Hargeysa">Hargeysa</option>
+                  <option value="Garoowe">Garoowe</option>
+                  <option value="Kismaayo">Kismaayo</option>
+                  <option value="Remote">Remote (Fog)</option>
+                </select>
+              </div>
+              <button type="submit" aria-label="Raadi Shaqo" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-accent text-light-on-accent font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change shrink-0">
+                <span data-design-text-token="label-lg">Raadi Shaqo</span>
+              </button>
+            </form>
+
+            <!-- Quick Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Shaandhaynta degdegga ah">
+              <button type="button" data-filter-cat="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-accent text-light-on-accent font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Dhammaan</span>
+              </button>
+              <button type="button" data-filter-cat="IT" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm transition-colors duration-state-change hover:bg-light-accent hover:text-light-on-accent">
+                <span data-design-text-token="label-sm">Farsamada IT</span>
+              </button>
+              <button type="button" data-filter-cat="Maaliyadda" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm transition-colors duration-state-change hover:bg-light-accent hover:text-light-on-accent">
+                <span data-design-text-token="label-sm">Maaliyadda</span>
+              </button>
+              <button type="button" data-filter-cat="Hay&#39;adaha" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm transition-colors duration-state-change hover:bg-light-accent hover:text-light-on-accent">
+                <span data-design-text-token="label-sm">Hay&#39;adaha (NGO)</span>
+              </button>
+              <button type="button" data-filter-cat="Remote" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm transition-colors duration-state-change hover:bg-light-accent hover:text-light-on-accent">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">public</span>
+                <span data-design-text-token="label-sm">Shaqo Fog</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Editorial Image + Quick Metrics -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="rounded-lg overflow-hidden border border-light-primary-container bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8xWagxW0aMaqWBm44Yz1-a7Liedd_qwNKCDTlDAL5OvwO_n3ra4ktdTCByil1Sql45pKIEdoiHpE6rmIchjun6tjL0VKpBAFA6BNP-cBlMJpVoGaRZesiACQhzogXg3_OxKfS7cyR1RbFKw0V1xhE1PX_HLvnsZq6vZL1tzhAj7ysqNQlz1bnxixN2jOob37SPVzEwD1QVoGYZFsuSBW3yXDZlzPis5Nghpe6sajf8Jp2EncRsVzxkhv6_Q" alt="Xirfadle Soomaaliyeed oo ku shaqaynaya kombiyuutar xafiis casri ah" class="w-full h-[280px] md:h-[320px] object-cover">
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-md rounded-md bg-light-surface text-light-on-surface flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">340+</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shaqo Furan</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface text-light-on-surface flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">85+</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Shirkadood</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-accent-container text-light-on-accent-container flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg tabular-nums">24 saac</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Jawaab Degdeg ah</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Strip -->
+      <section id="qeybaha" class="bg-light-surface-container-low border-b border-light-outline-variant py-gutter-xl">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Qeybaha Shaqooyinka</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dooro xirfaddaada si aad u aragto fursadaha bannaan</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <button type="button" onclick="selectCategory(&#39;IT&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">code</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Farsamada IT</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">42 shaqo</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" onclick="selectCategory(&#39;Maaliyadda&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-accent-container text-light-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Maaliyadda</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">28 shaqo</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" onclick="selectCategory(&#39;Hay\&#39;adaha&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volunteer_activism</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Hay&#39;adaha (NGO)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">54 shaqo</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" onclick="selectCategory(&#39;Saadka&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded bg-light-accent-container text-light-on-accent-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_shipping</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Saadka</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">36 shaqo</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Job Directory -->
+      <section id="shaqooyinka" class="py-section bg-light-surface">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Shaqooyinka Ugu Dambeeyay</h2>
+              <p id="results-count" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">Waxaa la helay 6 shaqo oo furan</p>
+            </div>
+
+            <button id="reset-filters-btn" type="button" onclick="resetFilters()" hidden class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-sm">Muuji Dhammaan</span>
+            </button>
+          </div>
+
+          <!-- 2-Column Job Cards Grid -->
+          <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Job 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="IT" data-city="Hargeysa" data-search="full-stack software engineer dahabshiil digital hargeysa" class="job-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">D</div>
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Full-Stack Software Engineer</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dahabshiil Digital • Hargeysa</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-accent-container text-light-on-accent-container font-label text-label-sm shrink-0">Cusub</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface tabular-nums">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">$1,600 - $2,200 / bishii</span>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Waqti Buuxa</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dhammaadka: 30 Dis 2026</span>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" aria-label="Kaydi shaqada" onclick="toggleBookmark(this)" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+                  <span data-design-text-token="label-sm">Kaydi</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuickApply(&#39;Full-Stack Software Engineer&#39;, &#39;Dahabshiil Digital&#39;)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Codso Hadda</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Job 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Maaliyadda" data-city="Muqdisho" data-search="madaxa xisaabaadka senior accountant salaam somali bank muqdisho" class="job-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-title-lg shrink-0">S</div>
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Madaxa Xisaabaadka (Senior Accountant)</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Salaam Somali Bank • Muqdisho</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Waqti Buuxa</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface tabular-nums">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">$1,200 - $1,550 / bishii</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dhammaadka: 28 Dis 2026</span>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" aria-label="Kaydi shaqada" onclick="toggleBookmark(this)" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+                  <span data-design-text-token="label-sm">Kaydi</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuickApply(&#39;Madaxa Xisaabaadka (Senior Accountant)&#39;, &#39;Salaam Somali Bank&#39;)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Codso Hadda</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Job 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="IT" data-city="Muqdisho" data-search="khibrad-yaqaan amniga shabakadda cybersecurity hormuud telecom muqdisho" class="job-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">H</div>
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Khibrad-yaqaan Amniga Shabakadda</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Hormuud Telecom • Muqdisho</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-accent-container text-light-on-accent-container font-label text-label-sm shrink-0">Degdeg</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface tabular-nums">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">$1,800 - $2,400 / bishii</span>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Waqti Buuxa</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dhammaadka: 04 Jan 2027</span>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" aria-label="Kaydi shaqada" onclick="toggleBookmark(this)" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+                  <span data-design-text-token="label-sm">Kaydi</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuickApply(&#39;Khibrad-yaqaan Amniga Shabakadda&#39;, &#39;Hormuud Telecom&#39;)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Codso Hadda</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Job 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Hay&#39;adaha" data-city="Garoowe" data-search="iskuduwaha mashaariicda project coordinator himilo relief ngo garoowe" class="job-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-title-lg shrink-0">HR</div>
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Iskuduwaha Mashaariicda (Project Coordinator)</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Hay&#39;adda Himilo Relief • Garoowe</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Qandaraas</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface tabular-nums">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">$1,350 - $1,700 / bishii</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dhammaadka: 24 Dis 2026</span>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" aria-label="Kaydi shaqada" onclick="toggleBookmark(this)" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+                  <span data-design-text-token="label-sm">Kaydi</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuickApply(&#39;Iskuduwaha Mashaariicda (Project Coordinator)&#39;, &#39;Hay\&#39;adda Himilo Relief&#39;)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Codso Hadda</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Job 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Remote" data-city="Remote" data-search="naqshadeeye ui ux product designer telesom innovation hub remote" class="job-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">T</div>
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Naqshadeeye UI/UX (Product Designer)</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Telesom Innovation Hub • Shaqo Fog (Remote)</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-accent-container text-light-on-accent-container font-label text-label-sm shrink-0">Remote</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface tabular-nums">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">$1,100 - $1,500 / bishii</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dhammaadka: 02 Jan 2027</span>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" aria-label="Kaydi shaqada" onclick="toggleBookmark(this)" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+                  <span data-design-text-token="label-sm">Kaydi</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuickApply(&#39;Naqshadeeye UI/UX (Product Designer)&#39;, &#39;Telesom Innovation Hub&#39;)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Codso Hadda</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Job 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Saadka" data-city="Kismaayo" data-search="maamulaha saadka dekedda logistics lead banaadir freight kismaayo" class="job-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-title-lg shrink-0">BF</div>
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Maamulaha Saadka &amp; Dekedda</h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Banaadir Freight &amp; Logistics • Kismaayo</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Waqti Buuxa</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface tabular-nums">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">$950 - $1,300 / bishii</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dhammaadka: 29 Dis 2026</span>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" aria-label="Kaydi shaqada" onclick="toggleBookmark(this)" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+                  <span data-design-text-token="label-sm">Kaydi</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuickApply(&#39;Maamulaha Saadka &amp; Dekedda&#39;, &#39;Banaadir Freight &amp; Logistics&#39;)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-lg">Codso Hadda</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+
+          <!-- Empty State when filters match 0 -->
+          <div id="empty-state" hidden class="p-gutter-xl rounded-md bg-light-surface-container-low border border-light-outline-variant text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[36px] text-light-primary" aria-hidden="true">search_off</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Wax shaqo ah lagama helin raadintaada</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">Isku day erey kale ama dib u celi shaandhaynta si aad u aragto dhammaan shaqooyinka furan.</p>
+            <button type="button" onclick="resetFilters()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Muji Dhammaan Shaqooyinka</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Shell -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container py-gutter-xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px] text-light-on-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">work</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">Shaqadoon</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container max-w-md">
+            Madal casri ah oo isku xirta xirfadlayaasha Soomaaliyeed iyo shirkadaha ugu waaweyn dalka iyo dibadda.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-accent">Shaqo-doonayaasha</h4>
+          <a href="#shaqooyinka" data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary">Raadi Shaqooyin</a>
+          <a href="#qeybaha" data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary">Qeybaha Xirfadaha</a>
+          <a href="#talooyin" data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container hover:text-light-on-primary">Diyaarinta CV-ga</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-light-accent">Xiriirka</h4>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container">xiriir@shaqadoon.so</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary-container">Muqdisho • Hargeysa • Garoowe</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container pt-gutter-xs">© 2026 Shaqadoon</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quick Apply Modal -->
+    <div id="apply-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-job-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/60">
+      <div class="w-full max-w-lg rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Codsiga Degdegga ah</span>
+            <h3 id="modal-job-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Full-Stack Software Engineer</h3>
+            <p id="modal-company-name" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dahabshiil Digital</p>
+          </div>
+          <button type="button" onclick="closeQuickApply()" aria-label="Xir foomka" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <form id="apply-form" onsubmit="submitApplication(event)" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="applicant-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Magacaaga oo buuxa</label>
+            <input id="applicant-name" type="text" required placeholder="Tusaale: Axmed Maxamed Cali" class="rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="applicant-email" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Iimaylka</label>
+              <input id="applicant-email" type="email" required placeholder="axmed@example.so" class="rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="applicant-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Telefoonka</label>
+              <input id="applicant-phone" type="tel" required placeholder="+252 61 500 0000" class="rounded border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+            <button type="button" onclick="closeQuickApply()" class="px-gutter-md py-gutter-xs min-h-[40px] rounded border border-light-outline-variant bg-light-surface text-light-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Ka Noqo</span>
+            </button>
+            <button type="submit" class="px-gutter-lg py-gutter-xs min-h-[40px] rounded bg-light-accent text-light-on-accent font-label text-label-lg hover:opacity-95">
+              <span data-design-text-token="label-lg">Dir Codsiga</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="apply-success" hidden class="p-gutter-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Codsigaaga si guul leh ayaa loo diray! Shirkadda ayaa kula soo xiriiri doonta.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const keyword = (document.getElementById('search-keyword').value || '').trim().toLowerCase();
+      const city = document.getElementById('search-city').value;
+      const cards = document.querySelectorAll('.job-card');
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        const cardCity = card.getAttribute('data-city');
+        const cardSearch = card.getAttribute('data-search') || '';
+
+        const matchCat = activeCategory === 'all' || cardCat === activeCategory;
+        const matchCity = city === 'all' || cardCity === city;
+        const matchKeyword = !keyword || cardSearch.includes(keyword);
+
+        if (matchCat && matchCity && matchKeyword) {
+          card.hidden = false;
+          visibleCount += 1;
+        } else {
+          card.hidden = true;
+        }
+      });
+
+      document.getElementById('results-count').textContent = `Waxaa la helay ${visibleCount} shaqo oo furan`;
+      document.getElementById('empty-state').hidden = visibleCount > 0;
+      document.getElementById('reset-filters-btn').hidden = (activeCategory === 'all' && city === 'all' && !keyword);
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        const isMatch = chip.getAttribute('data-filter-cat') === cat;
+        chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        if (isMatch) {
+          chip.classList.remove('bg-light-primary-container', 'text-light-on-primary-container');
+          chip.classList.add('bg-light-accent', 'text-light-on-accent');
+        } else {
+          chip.classList.remove('bg-light-accent', 'text-light-on-accent');
+          chip.classList.add('bg-light-primary-container', 'text-light-on-primary-container');
+        }
+      });
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-keyword').value = '';
+      document.getElementById('search-city').value = 'all';
+      selectCategory('all');
+    }
+
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        selectCategory(chip.getAttribute('data-filter-cat'));
+      });
+    });
+
+    document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters();
+      document.getElementById('shaqooyinka').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('search-keyword').addEventListener('input', applyFilters);
+    document.getElementById('search-city').addEventListener('change', applyFilters);
+
+    function toggleBookmark(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const label = btn.querySelector('[data-design-text-token]');
+      const saved = icon.textContent.trim() === 'bookmark';
+      if (saved) {
+        icon.textContent = 'bookmark_border';
+        icon.style.fontVariationSettings = "'FILL' 0";
+        label.textContent = 'Kaydi';
+      } else {
+        icon.textContent = 'bookmark';
+        icon.style.fontVariationSettings = "'FILL' 1";
+        label.textContent = 'La kaydiyay';
+      }
+    }
+
+    function openQuickApply(jobTitle, companyName) {
+      document.getElementById('modal-job-title').textContent = jobTitle;
+      document.getElementById('modal-company-name').textContent = companyName;
+      document.getElementById('apply-form').hidden = false;
+      document.getElementById('apply-success').hidden = true;
+      document.getElementById('apply-modal').hidden = false;
+    }
+
+    function closeQuickApply() {
+      document.getElementById('apply-modal').hidden = true;
+    }
+
+    function submitApplication(e) {
+      e.preventDefault();
+      document.getElementById('apply-form').hidden = true;
+      document.getElementById('apply-success').hidden = false;
+      setTimeout(() => {
+        closeQuickApply();
+      }, 1800);
+    }
+  </script>
+
+
+</body></html>

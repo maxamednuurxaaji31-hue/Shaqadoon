@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-headline: "Outfit", system-ui, sans-serif;
+  --font-title: "Outfit", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-label: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  --color-navy: #0F2547;
+  --color-amber-brand: #F59E0B;
+  --color-success: #15803D;
+
+  --color-light-primary: #0F2547;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #ECF0FF;
+  --color-light-on-primary-container: #031B3D;
+  --color-light-accent: #F59E0B;
+  --color-light-on-accent: #2A1700;
+  --color-light-accent-container: #FFEEDE;
+  --color-light-on-accent-container: #472A00;
+  --color-light-surface: #FDFCFF;
+  --color-light-surface-container-low: #F4F7FC;
+  --color-light-surface-container: #EAF1FF;
+  --color-light-on-surface: #0B1C30;
+  --color-light-on-surface-variant: #44474E;
+  --color-light-outline: #75777F;
+  --color-light-outline-variant: #C5C6CF;
+  --color-light-error: #BA1A1A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-light-on-surface);
+    background-color: var(--color-light-surface);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-headline);
+  }
+
+  :focus-visible {
+    outline: 2px solid #F59E0B;
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

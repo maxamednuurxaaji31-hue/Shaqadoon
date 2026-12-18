@@ -1,0 +1,243 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'maxamednuurxaaji31@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'email', 'phone', 'defaultCvName', 'cvChecklist', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'email', 'phone', 'defaultCvName', 'cvChecklist', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() <= 32
+        && data.defaultCvName is string && data.defaultCvName.size() <= 160
+        && data.cvChecklist is list && data.cvChecklist.size() <= 5
+        && (data.cvChecklist.size() == 0 || (data.cvChecklist[0] is string && data.cvChecklist[0].size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJobPost(data) {
+      return data.keys().hasAll([
+          'title', 'companyId', 'companyName', 'monogram', 'monogramVariant',
+          'category', 'city', 'employmentType', 'tagLabel', 'salary',
+          'deadline', 'summary', 'responsibilities', 'requirements',
+          'imageUrl', 'imageAlt', 'searchKeywords', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'companyId', 'companyName', 'monogram', 'monogramVariant',
+          'category', 'city', 'employmentType', 'tagLabel', 'salary',
+          'deadline', 'summary', 'responsibilities', 'requirements',
+          'imageUrl', 'imageAlt', 'searchKeywords', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && isValidId(data.companyId) && data.companyId.size() <= 64
+        && data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 140
+        && data.monogram is string && data.monogram.size() >= 1 && data.monogram.size() <= 4
+        && data.monogramVariant in ['solid', 'soft']
+        && data.category in ['IT', 'Maaliyadda', "Hay'adaha", 'Saadka', 'Remote']
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.employmentType in ['Waqti Buuxa', 'Qandaraas', 'Remote']
+        && data.tagLabel is string && data.tagLabel.size() <= 32
+        && data.salary is string && data.salary.size() >= 2 && data.salary.size() <= 80
+        && data.deadline is string && data.deadline.size() >= 2 && data.deadline.size() <= 40
+        && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 2000
+        && data.responsibilities is list && data.responsibilities.size() >= 1 && data.responsibilities.size() <= 10
+        && data.responsibilities[0] is string && data.responsibilities[0].size() <= 300
+        && data.requirements is list && data.requirements.size() >= 1 && data.requirements.size() <= 10
+        && data.requirements[0] is string && data.requirements[0].size() <= 300
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 500
+        && data.imageUrl.matches('^(/src/assets/images/|https://|media:).+$')
+        && data.imageAlt is string && data.imageAlt.size() >= 2 && data.imageAlt.size() <= 240
+        && data.searchKeywords is string && data.searchKeywords.size() >= 2 && data.searchKeywords.size() <= 300
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJobMedia(data) {
+      return data.keys().hasAll(['jobId', 'mimeType', 'base64Data', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['jobId', 'mimeType', 'base64Data', 'updatedBy', 'updatedAt'])
+        && isValidId(data.jobId) && data.jobId.size() <= 64
+        && data.mimeType in ['image/jpeg', 'image/webp', 'image/png']
+        && data.base64Data is string && data.base64Data.size() >= 16 && data.base64Data.size() <= 220000
+        && data.updatedBy is string && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'fullName', 'email', 'phone', 'applicantLocation', 'whatsapp', 'cvFileName', 'coverNote', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'fullName', 'email', 'phone', 'applicantLocation', 'whatsapp', 'cvFileName', 'coverNote', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidId(data.jobId) && data.jobId.size() <= 64
+        && data.jobTitle is string && data.jobTitle.size() >= 2 && data.jobTitle.size() <= 140
+        && data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 140
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32
+        && data.applicantLocation is string && data.applicantLocation.size() >= 2 && data.applicantLocation.size() <= 100
+        && data.whatsapp is string && data.whatsapp.size() >= 5 && data.whatsapp.size() <= 32
+        && data.cvFileName is string && data.cvFileName.size() <= 160
+        && data.coverNote is string && data.coverNote.size() <= 1500
+        && data.status in ['La helay', 'La eegayaa', 'Wareysi', 'La noqday']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedJob(data) {
+      return data.keys().hasAll(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'salary', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'salary', 'createdAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.jobId) && data.jobId.size() <= 64
+        && data.jobTitle is string && data.jobTitle.size() >= 2 && data.jobTitle.size() <= 140
+        && data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 140
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.salary is string && data.salary.size() >= 2 && data.salary.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    // Users private profile (PII isolated per owner)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'phone', 'defaultCvName', 'cvChecklist', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Public job listings (readable by anyone, managed exclusively by single Admin Gmail)
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(jobId)
+        && isValidJobPost(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(jobId)
+        && isValidJobPost(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'companyId', 'companyName', 'monogram', 'monogramVariant',
+          'category', 'city', 'employmentType', 'tagLabel', 'salary',
+          'deadline', 'summary', 'responsibilities', 'requirements',
+          'imageUrl', 'imageAlt', 'searchKeywords', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(jobId);
+    }
+
+    // Uploaded job raster media (get single doc by id only, managed by Admin)
+    match /jobMedia/{jobId} {
+      allow get: if isValidId(jobId);
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(jobId)
+        && isValidJobMedia(incoming())
+        && incoming().jobId == jobId
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(jobId)
+        && isValidJobMedia(incoming())
+        && incoming().jobId == existing().jobId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['mimeType', 'base64Data', 'updatedBy', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(jobId);
+    }
+
+    // Catalog initialization sentinel
+    match /meta/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && docId == 'catalog'
+        && incoming().keys().hasAll(['seeded', 'updatedAt'])
+        && incoming().keys().hasOnly(['seeded', 'updatedAt'])
+        && incoming().seeded is bool
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Submitted job applications (Diwaanka): PII readable/manageable ONLY by Admin (or owner's own doc)
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isValidId(applicationId)
+        && isValidApplication(incoming())
+        && (
+          (isVerifiedUser() && incoming().ownerId == request.auth.uid) ||
+          (!isSignedIn() && incoming().ownerId == 'public')
+        )
+        && incoming().status == 'La helay'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().jobId == existing().jobId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(applicationId);
+    }
+
+    // Bookmarked jobs (strictly owner-scoped)
+    match /savedJobs/{savedJobId} {
+      allow get: if isSignedIn() && isValidId(savedJobId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(savedJobId)
+        && isValidSavedJob(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(savedJobId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

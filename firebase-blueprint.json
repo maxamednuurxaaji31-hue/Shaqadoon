@@ -1,0 +1,422 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private job-seeker profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "User full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User contact email.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "description": "User phone number.",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "defaultCvName": {
+          "type": "string",
+          "description": "Legacy optional CV metadata.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "cvChecklist": {
+          "type": "array",
+          "description": "Optional checklist state (max 5)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "fullName", "email", "phone", "defaultCvName", "cvChecklist", "createdAt", "updatedAt"]
+    },
+    "JobPost": {
+      "title": "JobPost",
+      "description": "Public job listing managed exclusively by the authorized admin.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Job title.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "companyId": {
+          "type": "string",
+          "description": "Slug identifier for the hiring company.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Hiring organization name.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "monogram": {
+          "type": "string",
+          "description": "1-3 character monogram.",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "monogramVariant": {
+          "type": "string",
+          "enum": ["solid", "soft"],
+          "description": "Visual monogram variant."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["IT", "Maaliyadda", "Hay'adaha", "Saadka", "Remote"],
+          "description": "Job sector category."
+        },
+        "city": {
+          "type": "string",
+          "description": "Job city or Remote.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "employmentType": {
+          "type": "string",
+          "enum": ["Waqti Buuxa", "Qandaraas", "Remote"],
+          "description": "Employment schedule type."
+        },
+        "tagLabel": {
+          "type": "string",
+          "description": "Optional highlight label such as Cusub or Degdeg.",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "salary": {
+          "type": "string",
+          "description": "Monthly salary range text.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "deadline": {
+          "type": "string",
+          "description": "Application deadline label.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "summary": {
+          "type": "string",
+          "description": "Job overview paragraph.",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "responsibilities": {
+          "type": "array",
+          "description": "List of job responsibilities (1 to 10 items)."
+        },
+        "requirements": {
+          "type": "array",
+          "description": "List of job requirements (1 to 10 items)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Safe local asset path, HTTPS URL, or media:<jobId> pointer.",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^(/src/assets/images/|https://|media:).+$"
+        },
+        "imageAlt": {
+          "type": "string",
+          "description": "Accessible alt text for the job photo.",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "searchKeywords": {
+          "type": "string",
+          "description": "Lowercase search index keywords.",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "companyId",
+        "companyName",
+        "monogram",
+        "monogramVariant",
+        "category",
+        "city",
+        "employmentType",
+        "tagLabel",
+        "salary",
+        "deadline",
+        "summary",
+        "responsibilities",
+        "requirements",
+        "imageUrl",
+        "imageAlt",
+        "searchKeywords",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobMedia": {
+      "title": "JobMedia",
+      "description": "Compressed raster image uploaded by the admin for a specific job listing.",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "description": "Job identifier matching document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/webp", "image/png"],
+          "description": "Validated raster image MIME type."
+        },
+        "base64Data": {
+          "type": "string",
+          "description": "Compressed raster image base64 payload (max ~220KB).",
+          "minLength": 16,
+          "maxLength": 220000
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["jobId", "mimeType", "base64Data", "updatedBy", "updatedAt"]
+    },
+    "CatalogMeta": {
+      "title": "CatalogMeta",
+      "description": "Catalog initialization sentinel managed by the admin.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "Whether starter jobs have been initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        }
+      },
+      "required": ["seeded", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "A submitted job application visible only to the admin registry (Diwaanka) and its authenticated submitter.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of signed-in applicant or 'public' for guest submissions.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobId": {
+          "type": "string",
+          "description": "Identifier of the target job listing.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "Title of the job applied for.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Hiring company or organization name.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "city": {
+          "type": "string",
+          "description": "Job location or Remote.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Applicant full name on the submission.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Applicant email on the submission.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "description": "Applicant phone on the submission.",
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "applicantLocation": {
+          "type": "string",
+          "description": "Applicant current city or district location.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Applicant WhatsApp phone number.",
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "cvFileName": {
+          "type": "string",
+          "description": "Optional legacy CV label (empty string by default).",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "coverNote": {
+          "type": "string",
+          "description": "Short summary details from the applicant.",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["La helay", "La eegayaa", "Wareysi", "La noqday"],
+          "description": "Current Somali application status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "jobId", "jobTitle", "companyName", "city", "fullName", "email", "phone", "applicantLocation", "whatsapp", "cvFileName", "coverNote", "status", "createdAt", "updatedAt"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "A bookmarked job saved by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who saved the job.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobId": {
+          "type": "string",
+          "description": "Identifier of the saved job listing.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "Job title snapshot.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Company name snapshot.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "city": {
+          "type": "string",
+          "description": "Job location snapshot.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "salary": {
+          "type": "string",
+          "description": "Salary range snapshot.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "jobId", "jobTitle", "companyName", "city", "salary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile owned strictly by userId."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobPost" },
+      "description": "Public job listings managed strictly by the single authorized admin Gmail."
+    },
+    "/jobMedia/{jobId}": {
+      "schema": { "$ref": "#/entities/JobMedia" },
+      "description": "Compressed uploaded raster images for jobs, writable only by the admin."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/CatalogMeta" },
+      "description": "Catalog initialization marker."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Submitted job applications readable/manageable by the admin Diwaanka."
+    },
+    "/savedJobs/{savedJobId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "Bookmarked job listings owned strictly by ownerId."
+    }
+  }
+}
