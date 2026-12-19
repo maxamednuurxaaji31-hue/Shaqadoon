@@ -1,6 +1,6 @@
 export type PageView = 'home' | 'detail' | 'reports' | 'admin';
 
-export type JobCategory = 'IT' | 'Maaliyadda' | "Hay'adaha" | 'Saadka' | 'Remote';
+export type JobCategory = string;
 
 export type EmploymentType = 'Waqti Buuxa' | 'Qandaraas' | 'Remote';
 
@@ -17,8 +17,8 @@ export interface JobListing {
   city: string;
   employmentType: EmploymentType;
   tagLabel?: string;
-  salary: string;
-  deadline: string;
+  salary?: string;
+  deadline?: string;
   summary: string;
   responsibilities: string[];
   requirements: string[];
@@ -33,9 +33,6 @@ export interface JobFormInput {
   category: JobCategory;
   city: string;
   employmentType: EmploymentType;
-  tagLabel: string;
-  salary: string;
-  deadline: string;
   summary: string;
   responsibilities: string[];
   requirements: string[];
@@ -101,7 +98,7 @@ export interface SavedJob {
   jobTitle: string;
   companyName: string;
   city: string;
-  salary: string;
+  salary?: string;
 }
 
 export type ReportCategory =

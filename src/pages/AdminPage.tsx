@@ -1,5 +1,6 @@
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from 'react';
 import {
+  AlertCircle,
   Briefcase,
   CalendarCheck,
   CheckCircle2,
@@ -14,18 +15,22 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Send,
   ShieldAlert,
   ShieldCheck,
   Trash2,
   Users,
   X,
 } from 'lucide-react';
+import {
+  getAdminAuthHeaders,
+  TelegramSettingsPanel,
+} from '../components/TelegramSettingsPanel';
 import { useJobImageSrc } from '../hooks/useJobImageSrc';
 import {
   ApplicationStatus,
   EmploymentType,
   JobApplication,
-  JobCategory,
   JobFormInput,
   JobListing,
 } from '../types';
@@ -66,12 +71,15 @@ interface AdminPageProps {
   onDeleteApplication: (applicationId: string) => Promise<void>;
 }
 
-const JOB_CATEGORIES: JobCategory[] = [
+const DEFAULT_JOB_CATEGORIES: string[] = [
   'IT',
   'Maaliyadda',
   "Hay'adaha",
   'Saadka',
   'Remote',
+  'Caafimaadka',
+  'Waxbarashada',
+  'Suuqgeynta',
 ];
 
 const EMPLOYMENT_TYPES: EmploymentType[] = [
@@ -126,6 +134,7 @@ function AdminJobThumb({
 interface JobEditorModalProps {
   isOpen: boolean;
   editingJob: JobListing | null;
+  categorySuggestions: string[];
   onClose: () => void;
   onSave: (
     input: JobFormInput,
@@ -137,17 +146,15 @@ interface JobEditorModalProps {
 function JobEditorModal({
   isOpen,
   editingJob,
+  categorySuggestions,
   onClose,
   onSave,
 }: JobEditorModalProps) {
   const [title, setTitle] = useState('');
   const [companyName, setCompanyName] = useState('');
-  const [category, setCategory] = useState<JobCategory>('IT');
+  const [category, setCategory] = useState('');
   const [employmentType, setEmploymentType] = useState<EmploymentType>('Waqti Buuxa');
   const [city, setCity] = useState('Muqdisho');
-  const [salary, setSalary] = useState('');
-  const [deadline, setDeadline] = useState('');
-  const [tagLabel, setTagLabel] = useState('');
   const [summary, setSummary] = useState('');
   const [responsibilitiesText, setResponsibilitiesText] = useState('');
   const [requirementsText, setRequirementsText] = useState('');
@@ -172,9 +179,6 @@ function JobEditorModal({
       setCategory(editingJob.category);
       setEmploymentType(editingJob.employmentType);
       setCity(editingJob.city);
-      setSalary(editingJob.salary);
-      setDeadline(editingJob.deadline);
-      setTagLabel(editingJob.tagLabel || '');
       setSummary(editingJob.summary);
       setResponsibilitiesText(editingJob.responsibilities.join('\n'));
       setRequirementsText(editingJob.requirements.join('\n'));
@@ -183,12 +187,9 @@ function JobEditorModal({
     } else {
       setTitle('');
       setCompanyName('');
-      setCategory('IT');
+      setCategory('');
       setEmploymentType('Waqti Buuxa');
       setCity('Muqdisho');
-      setSalary('$1,200 - $1,600 / bishii');
-      setDeadline('31 Jan 2027');
-      setTagLabel('Cusub');
       setSummary('');
       setResponsibilitiesText('');
       setRequirementsText('');
@@ -235,16 +236,12 @@ function JobEditorModal({
       setErrorMsg('Fadlan geli magaca shirkadda.');
       return;
     }
+    if (category.trim().length < 2) {
+      setErrorMsg('Fadlan qor ama dooro qaybta shaqada (ugu yaraan 2 xaraf).');
+      return;
+    }
     if (city.trim().length < 2) {
       setErrorMsg('Fadlan geli magaalada ama goobta shaqada.');
-      return;
-    }
-    if (salary.trim().length < 2) {
-      setErrorMsg('Fadlan geli mushaharka shaqada.');
-      return;
-    }
-    if (deadline.trim().length < 2) {
-      setErrorMsg('Fadlan geli taariikhda dhammaadka codsiga.');
       return;
     }
     if (summary.trim().length < 10) {
@@ -273,12 +270,9 @@ function JobEditorModal({
         {
           title: title.trim(),
           companyName: companyName.trim(),
-          category,
+          category: category.trim(),
           city: city.trim(),
           employmentType,
-          tagLabel: tagLabel.trim(),
-          salary: salary.trim(),
-          deadline: deadline.trim(),
           summary: summary.trim(),
           responsibilities,
           requirements,
@@ -384,23 +378,27 @@ function JobEditorModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="flex flex-col gap-1.5">
               <label
-                htmlFor="job-category-select"
+                htmlFor="job-category-input"
                 className="text-sm font-semibold text-[#0B1C30]"
               >
                 Qaybta Shaqada
               </label>
-              <select
-                id="job-category-select"
+              <input
+                id="job-category-input"
+                type="text"
+                list="job-category-suggestions"
+                required
+                maxLength={80}
                 value={category}
-                onChange={(e) => setCategory(e.target.value as JobCategory)}
+                onChange={(e) => setCategory(e.target.value)}
+                placeholder="Qor qaybta (tusaale: Caafimaadka, IT...)"
                 className="w-full px-3 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-white text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
-              >
-                {JOB_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
+              />
+              <datalist id="job-category-suggestions">
+                {categorySuggestions.map((cat) => (
+                  <option key={cat} value={cat} />
                 ))}
-              </select>
+              </datalist>
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -441,64 +439,6 @@ function JobEditorModal({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Muqdisho, Hargeysa, Remote..."
-                className="w-full px-3 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-white text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="job-salary-input"
-                className="text-sm font-semibold text-[#0B1C30]"
-              >
-                Mushaharka
-              </label>
-              <input
-                id="job-salary-input"
-                type="text"
-                required
-                maxLength={80}
-                value={salary}
-                onChange={(e) => setSalary(e.target.value)}
-                placeholder="$1,200 - $1,800 / bishii"
-                className="w-full px-3 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-white text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="job-deadline-input"
-                className="text-sm font-semibold text-[#0B1C30]"
-              >
-                Dhammaadka Codsiga
-              </label>
-              <input
-                id="job-deadline-input"
-                type="text"
-                required
-                maxLength={40}
-                value={deadline}
-                onChange={(e) => setDeadline(e.target.value)}
-                placeholder="31 Jan 2027"
-                className="w-full px-3 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-white text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="job-tag-input"
-                className="text-sm font-semibold text-[#0B1C30]"
-              >
-                Sumad (Ikhtiyaari)
-              </label>
-              <input
-                id="job-tag-input"
-                type="text"
-                maxLength={32}
-                value={tagLabel}
-                onChange={(e) => setTagLabel(e.target.value)}
-                placeholder="Cusub ama Degdeg"
                 className="w-full px-3 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-white text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
               />
             </div>
@@ -712,7 +652,7 @@ export function AdminPage({
   onUpdateApplicationStatus,
   onDeleteApplication,
 }: AdminPageProps) {
-  const [activeTab, setActiveTab] = useState<'diwaanka' | 'jobs'>('diwaanka');
+  const [activeTab, setActiveTab] = useState<'diwaanka' | 'jobs' | 'telegram'>('diwaanka');
 
   // Diwaanka filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -726,7 +666,55 @@ export function AdminPage({
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingJob, setEditingJob] = useState<JobListing | null>(null);
   const [confirmDeleteJobId, setConfirmDeleteJobId] = useState<string | null>(null);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [publishingTelegramJobId, setPublishingTelegramJobId] = useState<string | null>(null);
+  const [actionNotice, setActionNotice] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+
+  const handlePublishJobToTelegram = async (job: JobListing) => {
+    setPublishingTelegramJobId(job.id);
+    setActionNotice(null);
+    try {
+      const headers = await getAdminAuthHeaders();
+      const resp = await fetch('/api/telegram/publish-job', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          title: job.title,
+          companyName: job.companyName,
+          category: job.category,
+          city: job.city,
+          employmentType: job.employmentType,
+          summary: job.summary,
+          imageUrl: job.imageUrl,
+        }),
+      });
+      const data = (await resp.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+      if (resp.ok && data.ok) {
+        setActionNotice({
+          type: 'success',
+          text: data.message || `Shaqada "${job.title}" waxaa loo diray Telegram.`,
+        });
+      } else {
+        setActionNotice({
+          type: 'error',
+          text: data.error || 'Shaqada lama diri karin Telegram hadda.',
+        });
+      }
+    } catch {
+      setActionNotice({
+        type: 'error',
+        text: 'Qalad ayaa dhacay intii shaqada Telegram loogu dirayay.',
+      });
+    } finally {
+      setPublishingTelegramJobId(null);
+    }
+  };
 
   const filteredApplications = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -750,6 +738,15 @@ export function AdminPage({
     () => applications.filter((a) => a.status === 'Wareysi').length,
     [applications]
   );
+
+  const categorySuggestions = useMemo(() => {
+    const seen = new Set<string>(DEFAULT_JOB_CATEGORIES);
+    jobs.forEach((job) => {
+      const cat = job.category.trim();
+      if (cat) seen.add(cat);
+    });
+    return Array.from(seen);
+  }, [jobs]);
 
   // Single-Gmail Admin Gate
   if (!isSignedIn) {
@@ -940,16 +937,29 @@ export function AdminPage({
       <section className="py-10">
         <div className="max-w-[1280px] mx-auto px-4 md:px-6 flex flex-col gap-6">
           {actionNotice && (
-            <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#ECF0FF] border border-[#C5C6CF] text-sm font-semibold text-[#0F2547]">
+            <div
+              className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-semibold ${
+                actionNotice.type === 'error'
+                  ? 'bg-[#FFEEDE] border-[#F6C8A0] text-[#BA1A1A]'
+                  : 'bg-[#ECF0FF] border-[#C5C6CF] text-[#0F2547]'
+              }`}
+            >
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
-                <span>{actionNotice}</span>
+                {actionNotice.type === 'error' ? (
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <CheckCircle2
+                    className="w-4 h-4 text-[#15803D] shrink-0"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{actionNotice.text}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setActionNotice(null)}
                 aria-label="Xir fariinta"
-                className="text-[#44474E] hover:text-[#0F2547]"
+                className="opacity-80 hover:opacity-100 shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -958,7 +968,7 @@ export function AdminPage({
 
           {/* Segmented Section Tabs */}
           <div
-            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 border-b border-[#C5C6CF] pb-3"
+            className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 border-b border-[#C5C6CF] pb-3"
             role="tablist"
           >
             <button
@@ -966,7 +976,7 @@ export function AdminPage({
               role="tab"
               aria-selected={activeTab === 'diwaanka'}
               onClick={() => setActiveTab('diwaanka')}
-              className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
                 activeTab === 'diwaanka'
                   ? 'bg-[#0F2547] text-white'
                   : 'bg-[#FDFCFF] text-[#44474E] border border-[#C5C6CF] hover:text-[#0F2547]'
@@ -981,7 +991,7 @@ export function AdminPage({
               role="tab"
               aria-selected={activeTab === 'jobs'}
               onClick={() => setActiveTab('jobs')}
-              className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold tabular-nums transition-colors ${
                 activeTab === 'jobs'
                   ? 'bg-[#0F2547] text-white'
                   : 'bg-[#FDFCFF] text-[#44474E] border border-[#C5C6CF] hover:text-[#0F2547]'
@@ -989,6 +999,21 @@ export function AdminPage({
             >
               <Briefcase className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="truncate">Shaqooyinka ({jobs.length})</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'telegram'}
+              onClick={() => setActiveTab('telegram')}
+              className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 min-h-[44px] rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                activeTab === 'telegram'
+                  ? 'bg-[#0F2547] text-white'
+                  : 'bg-[#FDFCFF] text-[#44474E] border border-[#C5C6CF] hover:text-[#0F2547]'
+              }`}
+            >
+              <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">Telegram Bot</span>
             </button>
           </div>
 
@@ -1087,9 +1112,11 @@ export function AdminPage({
                             <h3 className="font-title text-base font-bold text-[#0B1C30] mt-0.5 break-words">
                               {app.fullName}
                             </h3>
-                            <p className="text-xs text-[#44474E] break-all">
-                              {app.email}
-                            </p>
+                            {app.email && (
+                              <p className="text-xs text-[#44474E] break-all">
+                                {app.email}
+                              </p>
+                            )}
                           </div>
                           <select
                             value={app.status}
@@ -1098,7 +1125,12 @@ export function AdminPage({
                               void onUpdateApplicationStatus(
                                 app.id,
                                 e.target.value as ApplicationStatus
-                              );
+                              ).catch(() => {
+                                setActionNotice({
+                                  type: 'error',
+                                  text: 'Xaaladda codsiga lama cusbooneysiin karin.',
+                                });
+                              });
                             }}
                             className="shrink-0 px-2.5 py-2 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-white text-xs font-semibold text-[#0B1C30] focus:border-[#0F2547] focus:outline-none"
                           >
@@ -1168,8 +1200,15 @@ export function AdminPage({
                               <button
                                 type="button"
                                 onClick={() => {
-                                  void onDeleteApplication(app.id);
-                                  setConfirmDeleteAppId(null);
+                                  void onDeleteApplication(app.id)
+                                    .then(() => setConfirmDeleteAppId(null))
+                                    .catch(() => {
+                                      setConfirmDeleteAppId(null);
+                                      setActionNotice({
+                                        type: 'error',
+                                        text: 'Codsiga lama tirtiri karin hadda.',
+                                      });
+                                    });
                                 }}
                                 className="px-3 py-2 min-h-[44px] rounded-lg bg-[#BA1A1A] text-white font-semibold"
                               >
@@ -1208,7 +1247,7 @@ export function AdminPage({
                       <tr className="bg-[#F4F7FC] border-b border-[#C5C6CF] text-xs font-semibold text-[#44474E]">
                         <th className="py-3.5 px-4 whitespace-nowrap">#</th>
                         <th className="py-3.5 px-4 whitespace-nowrap">
-                          Magaca &amp; Iimaylka
+                          Magaca
                         </th>
                         <th className="py-3.5 px-4 whitespace-nowrap">
                           Shaqada Dalbaday
@@ -1269,9 +1308,11 @@ export function AdminPage({
                                 <p className="font-semibold text-[#0B1C30]">
                                   {app.fullName}
                                 </p>
-                                <p className="text-xs text-[#44474E] break-all mt-0.5">
-                                  {app.email}
-                                </p>
+                                {app.email && (
+                                  <p className="text-xs text-[#44474E] break-all mt-0.5">
+                                    {app.email}
+                                  </p>
+                                )}
                               </td>
 
                               <td className="py-3.5 px-4 min-w-[190px]">
@@ -1353,7 +1394,12 @@ export function AdminPage({
                                       void onUpdateApplicationStatus(
                                         app.id,
                                         e.target.value as ApplicationStatus
-                                      );
+                                      ).catch(() => {
+                                        setActionNotice({
+                                          type: 'error',
+                                          text: 'Xaaladda codsiga lama cusbooneysiin karin.',
+                                        });
+                                      });
                                     }}
                                     className="w-full px-2.5 py-1.5 min-h-9 rounded-lg border border-[#C5C6CF] bg-white text-xs font-semibold text-[#0B1C30] focus:border-[#0F2547] focus:outline-none"
                                   >
@@ -1369,8 +1415,17 @@ export function AdminPage({
                                       <button
                                         type="button"
                                         onClick={() => {
-                                          void onDeleteApplication(app.id);
-                                          setConfirmDeleteAppId(null);
+                                          void onDeleteApplication(app.id)
+                                            .then(() =>
+                                              setConfirmDeleteAppId(null)
+                                            )
+                                            .catch(() => {
+                                              setConfirmDeleteAppId(null);
+                                              setActionNotice({
+                                                type: 'error',
+                                                text: 'Codsiga lama tirtiri karin hadda.',
+                                              });
+                                            });
                                         }}
                                         className="font-semibold text-[#BA1A1A] hover:underline"
                                       >
@@ -1494,8 +1549,8 @@ export function AdminPage({
                             <h3 className="font-title text-base font-bold text-[#0B1C30] mt-1 line-clamp-1">
                               {job.title}
                             </h3>
-                            <p className="text-xs text-[#44474E] mt-1 tabular-nums">
-                              {job.salary} · Dhammaadka: {job.deadline}
+                            <p className="text-xs text-[#44474E] mt-1">
+                              {job.category} · {job.employmentType}
                             </p>
                           </div>
 
@@ -1512,17 +1567,40 @@ export function AdminPage({
                               <span>Wax ka beddel</span>
                             </button>
 
+                            <button
+                              type="button"
+                              disabled={publishingTelegramJobId === job.id}
+                              onClick={() => void handlePublishJobToTelegram(job)}
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-9 rounded-lg border border-[#C5C6CF] bg-[#ECF0FF] text-[#0F2547] text-xs font-semibold hover:bg-[#DCE4FF] disabled:opacity-60"
+                            >
+                              <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>
+                                {publishingTelegramJobId === job.id
+                                  ? 'Diraya...'
+                                  : 'U dir Telegram'}
+                              </span>
+                            </button>
+
                             {confirming ? (
                               <div className="flex items-center gap-2 text-xs">
                                 <button
                                   type="button"
                                   onClick={() => {
-                                    void onDeleteJob(job).then(() => {
-                                      setConfirmDeleteJobId(null);
-                                      setActionNotice(
-                                        `Shaqada "${job.title}" waa la tirtiray.`
-                                      );
-                                    });
+                                    void onDeleteJob(job)
+                                      .then(() => {
+                                        setConfirmDeleteJobId(null);
+                                        setActionNotice({
+                                          type: 'success',
+                                          text: `Shaqada "${job.title}" waa la tirtiray.`,
+                                        });
+                                      })
+                                      .catch(() => {
+                                        setConfirmDeleteJobId(null);
+                                        setActionNotice({
+                                          type: 'error',
+                                          text: 'Shaqada lama tirtiri karin hadda.',
+                                        });
+                                      });
                                   }}
                                   className="px-3 py-2 min-h-[44px] sm:min-h-9 rounded-lg bg-[#BA1A1A] text-white font-semibold"
                                 >
@@ -1555,6 +1633,9 @@ export function AdminPage({
               )}
             </div>
           )}
+
+          {/* TAB 3: TELEGRAM BOT INTEGRATION */}
+          {activeTab === 'telegram' && <TelegramSettingsPanel />}
         </div>
       </section>
 
@@ -1562,14 +1643,16 @@ export function AdminPage({
       <JobEditorModal
         isOpen={editorOpen}
         editingJob={editingJob}
+        categorySuggestions={categorySuggestions}
         onClose={() => setEditorOpen(false)}
         onSave={async (input, editingId, uploadedMedia) => {
           const saved = await onSaveJob(input, editingId, uploadedMedia);
-          setActionNotice(
-            editingId
+          setActionNotice({
+            type: 'success',
+            text: editingId
               ? `Shaqada "${saved.title}" waa la cusbooneysiiyay.`
-              : `Shaqada cusub "${saved.title}" waa la daabacay.`
-          );
+              : `Shaqada cusub "${saved.title}" waa la daabacay.`,
+          });
           return saved;
         }}
       />
@@ -1619,12 +1702,14 @@ export function AdminPage({
                   {selectedApplication.applicantLocation || selectedApplication.city}
                 </dd>
               </div>
-              <div className="p-3 rounded-lg bg-[#F4F7FC]">
-                <dt className="text-xs font-semibold text-[#44474E]">Iimaylka</dt>
-                <dd className="font-semibold text-[#0B1C30] mt-0.5 break-all">
-                  {selectedApplication.email}
-                </dd>
-              </div>
+              {selectedApplication.email && (
+                <div className="p-3 rounded-lg bg-[#F4F7FC]">
+                  <dt className="text-xs font-semibold text-[#44474E]">Iimaylka</dt>
+                  <dd className="font-semibold text-[#0B1C30] mt-0.5 break-all">
+                    {selectedApplication.email}
+                  </dd>
+                </div>
+              )}
               <div className="p-3 rounded-lg bg-[#F4F7FC]">
                 <dt className="text-xs font-semibold text-[#44474E]">
                   Lambarka Taleefanka

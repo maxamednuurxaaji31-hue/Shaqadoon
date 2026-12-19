@@ -50,8 +50,8 @@ service cloud.firestore {
     function isValidJobPost(data) {
       return data.keys().hasAll([
           'title', 'companyId', 'companyName', 'monogram', 'monogramVariant',
-          'category', 'city', 'employmentType', 'tagLabel', 'salary',
-          'deadline', 'summary', 'responsibilities', 'requirements',
+          'category', 'city', 'employmentType',
+          'summary', 'responsibilities', 'requirements',
           'imageUrl', 'imageAlt', 'searchKeywords', 'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
@@ -65,12 +65,12 @@ service cloud.firestore {
         && data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 140
         && data.monogram is string && data.monogram.size() >= 1 && data.monogram.size() <= 4
         && data.monogramVariant in ['solid', 'soft']
-        && data.category in ['IT', 'Maaliyadda', "Hay'adaha", 'Saadka', 'Remote']
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
         && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
         && data.employmentType in ['Waqti Buuxa', 'Qandaraas', 'Remote']
-        && data.tagLabel is string && data.tagLabel.size() <= 32
-        && data.salary is string && data.salary.size() >= 2 && data.salary.size() <= 80
-        && data.deadline is string && data.deadline.size() >= 2 && data.deadline.size() <= 40
+        && (!('tagLabel' in data) || (data.tagLabel is string && data.tagLabel.size() <= 32))
+        && (!('salary' in data) || (data.salary is string && data.salary.size() <= 80))
+        && (!('deadline' in data) || (data.deadline is string && data.deadline.size() <= 40))
         && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 2000
         && data.responsibilities is list && data.responsibilities.size() >= 1 && data.responsibilities.size() <= 10
         && data.responsibilities[0] is string && data.responsibilities[0].size() <= 300
@@ -95,7 +95,7 @@ service cloud.firestore {
     }
 
     function isValidApplication(data) {
-      return data.keys().hasAll(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'fullName', 'email', 'phone', 'applicantLocation', 'whatsapp', 'cvFileName', 'coverNote', 'status', 'createdAt', 'updatedAt'])
+      return data.keys().hasAll(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'fullName', 'phone', 'applicantLocation', 'whatsapp', 'cvFileName', 'coverNote', 'status', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'fullName', 'email', 'phone', 'applicantLocation', 'whatsapp', 'cvFileName', 'coverNote', 'status', 'createdAt', 'updatedAt'])
         && isValidId(data.ownerId)
         && isValidId(data.jobId) && data.jobId.size() <= 64
@@ -103,7 +103,7 @@ service cloud.firestore {
         && data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 140
         && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
         && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
-        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
         && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 32
         && data.applicantLocation is string && data.applicantLocation.size() >= 2 && data.applicantLocation.size() <= 100
         && data.whatsapp is string && data.whatsapp.size() >= 5 && data.whatsapp.size() <= 32
@@ -115,7 +115,7 @@ service cloud.firestore {
     }
 
     function isValidSavedJob(data) {
-      return data.keys().hasAll(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'salary', 'createdAt'])
+      return data.keys().hasAll(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'createdAt'])
         && data.keys().hasOnly(['ownerId', 'jobId', 'jobTitle', 'companyName', 'city', 'salary', 'createdAt'])
         && isValidId(data.ownerId)
         && data.ownerId == request.auth.uid
@@ -123,7 +123,7 @@ service cloud.firestore {
         && data.jobTitle is string && data.jobTitle.size() >= 2 && data.jobTitle.size() <= 140
         && data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 140
         && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
-        && data.salary is string && data.salary.size() >= 2 && data.salary.size() <= 80
+        && (!('salary' in data) || (data.salary is string && data.salary.size() <= 80))
         && data.createdAt is timestamp;
     }
 

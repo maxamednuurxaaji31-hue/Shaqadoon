@@ -166,6 +166,8 @@ export function exportApplicationsCsv(
   applications: JobApplication[],
   filename = 'shaqadoon_diwaanka_codsiyada.csv'
 ): void {
+  const hasLegacyEmail = applications.some((app) => Boolean(app.email?.trim()));
+
   const headers = [
     'Tirada',
     'Magaca Buuxa',
@@ -174,7 +176,7 @@ export function exportApplicationsCsv(
     'Goobta Codsadaha',
     'Taleefanka',
     'WhatsApp',
-    'Iimaylka',
+    ...(hasLegacyEmail ? ['Iimaylka'] : []),
     'Faahfaahin Kooban',
     'Xaaladda',
     'Taariikhda La Diray',
@@ -189,7 +191,7 @@ export function exportApplicationsCsv(
       app.applicantLocation || app.city,
       app.phone,
       app.whatsapp || app.phone,
-      app.email,
+      ...(hasLegacyEmail ? [app.email || ''] : []),
       app.coverNote || '',
       app.status,
       app.submittedLabel,

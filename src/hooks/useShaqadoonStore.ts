@@ -42,7 +42,6 @@ const DEFAULT_LOCAL_SAVED: SavedJob[] = [
     jobTitle: 'Madaxa Xisaabaadka (Senior Accountant)',
     companyName: 'Salaam Somali Bank',
     city: 'Muqdisho',
-    salary: '$1,200 - $1,550 / bishii',
   },
 ];
 
@@ -121,12 +120,9 @@ function mapDocToJobListing(id: string, d: Record<string, unknown>): JobListing 
     companyName: String(d.companyName || ''),
     monogram: String(d.monogram || 'SH'),
     monogramVariant: d.monogramVariant === 'soft' ? 'soft' : 'solid',
-    category: (d.category as JobListing['category']) || 'IT',
+    category: String(d.category || 'Guud'),
     city: String(d.city || ''),
     employmentType: (d.employmentType as JobListing['employmentType']) || 'Waqti Buuxa',
-    tagLabel: String(d.tagLabel || '') || undefined,
-    salary: String(d.salary || ''),
-    deadline: String(d.deadline || ''),
     summary: String(d.summary || ''),
     responsibilities:
       responsibilities.length > 0 ? responsibilities : ['Fulinta waajibaadka booskan.'],
@@ -141,7 +137,7 @@ function mapDocToJobListing(id: string, d: Record<string, unknown>): JobListing 
 export interface SubmitApplicationInput {
   job: JobListing;
   fullName: string;
-  email: string;
+  email?: string;
   phone: string;
   applicantLocation: string;
   whatsapp: string;
@@ -168,14 +164,17 @@ export function useShaqadoonStore() {
     readLocalStorage<string[]>(LOCAL_APPLIED_IDS_KEY, [])
   );
 
-  const [profile] = useState<UserProfile>({
-    uid: uid || 'guest',
-    fullName: user?.displayName || '',
-    email: user?.email || '',
-    phone: '',
-    defaultCvName: '',
-    cvChecklist: DEFAULT_CHECKLIST_IDS,
-  });
+  const profile = useMemo<UserProfile>(
+    () => ({
+      uid: uid || 'guest',
+      fullName: user?.displayName || '',
+      email: user?.email || '',
+      phone: '',
+      defaultCvName: '',
+      cvChecklist: DEFAULT_CHECKLIST_IDS,
+    }),
+    [uid, user?.displayName, user?.email]
+  );
 
   const seededCatalogRef = useRef(false);
 
@@ -213,12 +212,9 @@ export function useShaqadoonStore() {
               companyName: clampStr(job.companyName, 140),
               monogram: clampStr(job.monogram, 4),
               monogramVariant: job.monogramVariant,
-              category: job.category,
+              category: clampStr(job.category, 80),
               city: clampStr(job.city, 80),
               employmentType: job.employmentType,
-              tagLabel: clampStr(job.tagLabel || '', 32),
-              salary: clampStr(job.salary, 80),
-              deadline: clampStr(job.deadline, 40),
               summary: clampStr(job.summary, 2000),
               responsibilities: job.responsibilities.slice(0, 10).map((r) => clampStr(r, 300)),
               requirements: job.requirements.slice(0, 10).map((r) => clampStr(r, 300)),
@@ -240,7 +236,12 @@ export function useShaqadoonStore() {
 
       setJobs(JOBS_DATA);
     } catch (error) {
-      handleFirestoreError(error, OperationType.LIST, 'jobs');
+      setJobs((prev) => (prev.length > 0 ? prev : JOBS_DATA));
+      try {
+        handleFirestoreError(error, OperationType.LIST, 'jobs');
+      } catch {
+        // Already logged inside handleFirestoreError; keep UI usable
+      }
     } finally {
       setLoadingJobs(false);
     }
@@ -292,7 +293,11 @@ export function useShaqadoonStore() {
         });
       setApplications(nextApps);
     } catch (error) {
-      handleFirestoreError(error, OperationType.LIST, 'applications');
+      try {
+        handleFirestoreError(error, OperationType.LIST, 'applications');
+      } catch {
+        // Already logged inside handleFirestoreError
+      }
     } finally {
       setLoadingApplications(false);
     }
@@ -329,13 +334,16 @@ export function useShaqadoonStore() {
             jobTitle: String(d.jobTitle),
             companyName: String(d.companyName),
             city: String(d.city),
-            salary: String(d.salary),
           };
         });
         setSavedJobs(nextSaved);
       })
       .catch((error) => {
-        handleFirestoreError(error, OperationType.LIST, 'savedJobs');
+        try {
+          handleFirestoreError(error, OperationType.LIST, 'savedJobs');
+        } catch {
+          // Already logged inside handleFirestoreError
+        }
       });
 
     return () => {
@@ -374,7 +382,6 @@ export function useShaqadoonStore() {
             jobTitle: clampStr(job.title, 140),
             companyName: clampStr(job.companyName, 140),
             city: clampStr(job.city, 80),
-            salary: clampStr(job.salary, 80),
           };
           try {
             await setDoc(docRef, {
@@ -383,7 +390,6 @@ export function useShaqadoonStore() {
               jobTitle: savedItem.jobTitle,
               companyName: savedItem.companyName,
               city: savedItem.city,
-              salary: savedItem.salary,
               createdAt: serverTimestamp(),
             });
             setSavedJobs((prev) => [
@@ -408,7 +414,6 @@ export function useShaqadoonStore() {
                 jobTitle: job.title,
                 companyName: job.companyName,
                 city: job.city,
-                salary: job.salary,
               },
               ...prev,
             ];
@@ -423,7 +428,7 @@ export function useShaqadoonStore() {
   const submitApplication = useCallback(
     async (input: SubmitApplicationInput) => {
       const cleanName = clampStr(input.fullName, 120);
-      const cleanEmail = clampStr(input.email, 160);
+      const cleanEmail = clampStr(input.email || '', 160);
       const cleanPhone = clampStr(input.phone, 32);
       const cleanLocation = clampStr(input.applicantLocation, 100);
       const cleanWhatsapp = clampStr(input.whatsapp, 32);
@@ -459,7 +464,7 @@ export function useShaqadoonStore() {
           companyName: nextApp.companyName,
           city: nextApp.city,
           fullName: nextApp.fullName,
-          email: nextApp.email,
+          ...(nextApp.email ? { email: nextApp.email } : {}),
           phone: nextApp.phone,
           applicantLocation: nextApp.applicantLocation,
           whatsapp: nextApp.whatsapp,
@@ -487,6 +492,31 @@ export function useShaqadoonStore() {
 
       if (isAdmin) {
         setApplications((prev) => [nextApp, ...prev]);
+      }
+
+      // Best-effort server-side Telegram alert (awaited with 8s timeout; avoid keepalive issues in mobile iframes)
+      const abortController = new AbortController();
+      const timeoutId = window.setTimeout(() => abortController.abort(), 8000);
+      try {
+        await fetch('/api/telegram/notify-application', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: abortController.signal,
+          body: JSON.stringify({
+            jobTitle: nextApp.jobTitle,
+            companyName: nextApp.companyName,
+            fullName: nextApp.fullName,
+            applicantLocation: nextApp.applicantLocation,
+            phone: nextApp.phone,
+            whatsapp: nextApp.whatsapp,
+            ...(nextApp.email ? { email: nextApp.email } : {}),
+            coverNote: nextApp.coverNote,
+          }),
+        });
+      } catch {
+        // Never block or fail the saved application if Telegram is unreachable
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     },
     [uid, isVerifiedSignedIn, isAdmin]
@@ -549,12 +579,13 @@ export function useShaqadoonStore() {
 
       const companyId = slugifyId(companyName, 'company');
       const monogram = makeMonogram(companyName);
+      const category = clampStr(input.category, 80);
       const monogramVariant: 'solid' | 'soft' =
-        input.category === 'Maaliyadda' || input.category === 'Saadka'
+        category === 'Maaliyadda' || category === 'Saadka'
           ? 'soft'
           : 'solid';
       const searchKeywords = clampStr(
-        `${title} ${companyName} ${city} ${input.category} ${input.employmentType}`.toLowerCase(),
+        `${title} ${companyName} ${city} ${category} ${input.employmentType}`.toLowerCase(),
         300
       );
 
@@ -564,12 +595,9 @@ export function useShaqadoonStore() {
         companyName,
         monogram,
         monogramVariant,
-        category: input.category,
+        category,
         city,
         employmentType: input.employmentType,
-        tagLabel: clampStr(input.tagLabel, 32),
-        salary: clampStr(input.salary, 80),
-        deadline: clampStr(input.deadline, 40),
         summary: clampStr(input.summary, 2000),
         responsibilities,
         requirements,
@@ -609,7 +637,6 @@ export function useShaqadoonStore() {
       const savedListing: JobListing = {
         id: jobId,
         ...payload,
-        tagLabel: payload.tagLabel || undefined,
       };
 
       setJobs((prev) => {

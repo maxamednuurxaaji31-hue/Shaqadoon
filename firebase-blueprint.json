@@ -91,8 +91,9 @@
         },
         "category": {
           "type": "string",
-          "enum": ["IT", "Maaliyadda", "Hay'adaha", "Saadka", "Remote"],
-          "description": "Job sector category."
+          "description": "Custom or preset job sector category.",
+          "minLength": 2,
+          "maxLength": 80
         },
         "city": {
           "type": "string",
@@ -107,20 +108,20 @@
         },
         "tagLabel": {
           "type": "string",
-          "description": "Optional highlight label such as Cusub or Degdeg.",
+          "description": "Deprecated optional highlight label kept for legacy documents.",
           "minLength": 0,
           "maxLength": 32
         },
         "salary": {
           "type": "string",
-          "description": "Monthly salary range text.",
-          "minLength": 2,
+          "description": "Deprecated optional salary text kept for legacy documents.",
+          "minLength": 0,
           "maxLength": 80
         },
         "deadline": {
           "type": "string",
-          "description": "Application deadline label.",
-          "minLength": 2,
+          "description": "Deprecated optional deadline label kept for legacy documents.",
+          "minLength": 0,
           "maxLength": 40
         },
         "summary": {
@@ -176,9 +177,6 @@
         "category",
         "city",
         "employmentType",
-        "tagLabel",
-        "salary",
-        "deadline",
         "summary",
         "responsibilities",
         "requirements",
@@ -288,9 +286,8 @@
         },
         "email": {
           "type": "string",
-          "format": "email",
-          "description": "Applicant email on the submission.",
-          "minLength": 3,
+          "description": "Optional legacy applicant email on older submissions.",
+          "minLength": 0,
           "maxLength": 160
         },
         "phone": {
@@ -339,7 +336,7 @@
           "description": "Server last update timestamp."
         }
       },
-      "required": ["ownerId", "jobId", "jobTitle", "companyName", "city", "fullName", "email", "phone", "applicantLocation", "whatsapp", "cvFileName", "coverNote", "status", "createdAt", "updatedAt"]
+      "required": ["ownerId", "jobId", "jobTitle", "companyName", "city", "fullName", "phone", "applicantLocation", "whatsapp", "cvFileName", "coverNote", "status", "createdAt", "updatedAt"]
     },
     "SavedJob": {
       "title": "SavedJob",
@@ -380,8 +377,8 @@
         },
         "salary": {
           "type": "string",
-          "description": "Salary range snapshot.",
-          "minLength": 2,
+          "description": "Deprecated optional salary snapshot kept for legacy documents.",
+          "minLength": 0,
           "maxLength": 80
         },
         "createdAt": {
@@ -390,7 +387,7 @@
           "description": "Server creation timestamp."
         }
       },
-      "required": ["ownerId", "jobId", "jobTitle", "companyName", "city", "salary", "createdAt"]
+      "required": ["ownerId", "jobId", "jobTitle", "companyName", "city", "createdAt"]
     }
   },
   "firestore": {

@@ -55,9 +55,6 @@ export const JOBS_DATA: JobListing[] = [
     category: 'IT',
     city: 'Hargeysa',
     employmentType: 'Waqti Buuxa',
-    tagLabel: 'Cusub',
-    salary: '$1,600 - $2,200 / bishii',
-    deadline: '30 Dis 2026',
     summary:
       'Dahabshiil Digital waxay raadinaysaa Full-Stack Software Engineer khibrad leh oo ku soo biira kooxda horumarinta adeegyada maaliyadda dhijitaalka ah ee Hargeysa. Waxaad ka shaqayn doontaa nidaamyo casri ah oo u adeega kumanaan macaamiil ah maalin kasta.',
     responsibilities: [
@@ -84,8 +81,6 @@ export const JOBS_DATA: JobListing[] = [
     category: 'Maaliyadda',
     city: 'Muqdisho',
     employmentType: 'Waqti Buuxa',
-    salary: '$1,200 - $1,550 / bishii',
-    deadline: '28 Dis 2026',
     summary:
       'Salaam Somali Bank waxay u baahan tahay Madaxa Xisaabaadka oo maamula warbixinada maaliyadeed ee billeedka ah, hubinta xeerarka bangiyada, iyo la-talinta kooxaha maalgashiga ee xarunta Muqdisho.',
     responsibilities: [
@@ -112,9 +107,6 @@ export const JOBS_DATA: JobListing[] = [
     category: 'IT',
     city: 'Muqdisho',
     employmentType: 'Waqti Buuxa',
-    tagLabel: 'Degdeg',
-    salary: '$1,800 - $2,400 / bishii',
-    deadline: '04 Jan 2027',
     summary:
       'Hormuud Telecom waxay raadinaysaa Khibrad-yaqaan Amniga Shabakadda (Network Security Specialist) oo ilaaliya kaabayaasha isgaarsiinta, daruuraha, iyo xarumaha xogta ee Muqdisho.',
     responsibilities: [
@@ -141,8 +133,6 @@ export const JOBS_DATA: JobListing[] = [
     category: "Hay'adaha",
     city: 'Garoowe',
     employmentType: 'Qandaraas',
-    salary: '$1,350 - $1,700 / bishii',
-    deadline: '24 Dis 2026',
     summary:
       "Hay'adda Himilo Relief waxay doonaysaa Iskuduwaha Mashaariicda oo hoggaamiya barnaamijyada biyaha, waxbarashada, iyo gargaarka bulshada ee gobollada Puntland iyadoo xaruntu tahay Garoowe.",
     responsibilities: [
@@ -169,9 +159,6 @@ export const JOBS_DATA: JobListing[] = [
     category: 'Remote',
     city: 'Remote',
     employmentType: 'Remote',
-    tagLabel: 'Remote',
-    salary: '$1,100 - $1,500 / bishii',
-    deadline: '02 Jan 2027',
     summary:
       'Telesom Innovation Hub waxay ku martiqaadaysaa Naqshadeeye UI/UX hal-abuur leh oo meel fog (Remote) kala shaqeeya kooxda soo saarista app-yada mobaylka iyo adeegyada ganacsiga.',
     responsibilities: [
@@ -198,8 +185,6 @@ export const JOBS_DATA: JobListing[] = [
     category: 'Saadka',
     city: 'Kismaayo',
     employmentType: 'Waqti Buuxa',
-    salary: '$950 - $1,300 / bishii',
-    deadline: '29 Dis 2026',
     summary:
       'Banaadir Freight & Logistics waxay raadinaysaa Maamulaha Saadka & Dekedda ee magaalada Kismaayo si uu u maareeyo soo-dejinta kontaynarada, kastamka, iyo gaarsiinta bakhaarrada.',
     responsibilities: [

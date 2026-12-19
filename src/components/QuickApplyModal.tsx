@@ -10,7 +10,6 @@ interface QuickApplyModalProps {
   onSubmitJobApply: (payload: {
     job: JobListing;
     fullName: string;
-    email: string;
     phone: string;
     applicantLocation: string;
     whatsapp: string;
@@ -26,7 +25,6 @@ export function QuickApplyModal({
   onSubmitJobApply,
 }: QuickApplyModalProps) {
   const [fullName, setFullName] = useState(profile.fullName);
-  const [email, setEmail] = useState(profile.email);
   const [phone, setPhone] = useState(profile.phone);
   const [applicantLocation, setApplicantLocation] = useState('');
   const [whatsapp, setWhatsapp] = useState(profile.phone);
@@ -38,7 +36,6 @@ export function QuickApplyModal({
   useEffect(() => {
     if (isOpen) {
       setFullName(profile.fullName);
-      setEmail(profile.email);
       setPhone(profile.phone);
       setApplicantLocation('');
       setWhatsapp(profile.phone);
@@ -55,7 +52,6 @@ export function QuickApplyModal({
     setErrorMsg(null);
 
     const trimmedName = fullName.trim();
-    const trimmedEmail = email.trim();
     const trimmedPhone = phone.trim();
     const trimmedLocation = applicantLocation.trim();
     const trimmedWhatsapp = whatsapp.trim();
@@ -76,17 +72,12 @@ export function QuickApplyModal({
       setErrorMsg('Fadlan geli lambarkaaga WhatsApp oo sax ah.');
       return;
     }
-    if (!trimmedEmail.includes('@') || trimmedEmail.length < 5) {
-      setErrorMsg('Fadlan geli iimayl sax ah.');
-      return;
-    }
 
     setSubmitting(true);
     try {
       await onSubmitJobApply({
         job,
         fullName: trimmedName,
-        email: trimmedEmail,
         phone: trimmedPhone,
         applicantLocation: trimmedLocation,
         whatsapp: trimmedWhatsapp,
@@ -254,26 +245,6 @@ export function QuickApplyModal({
                   className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-[#FDFCFF] text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
                 />
               </div>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="quick-applicant-email-apply"
-                className="text-sm font-semibold text-[#0B1C30]"
-              >
-                Iimaylka
-              </label>
-              <input
-                id="quick-applicant-email-apply"
-                type="email"
-                inputMode="email"
-                required
-                maxLength={160}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="axmed@example.so"
-                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-[#FDFCFF] text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
-              />
             </div>
 
             <div className="flex flex-col gap-1.5">

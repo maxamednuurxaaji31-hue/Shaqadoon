@@ -19,7 +19,6 @@ interface JobDetailPageProps {
   onSubmitApplication: (payload: {
     job: JobListing;
     fullName: string;
-    email: string;
     phone: string;
     applicantLocation: string;
     whatsapp: string;
@@ -36,7 +35,6 @@ export function JobDetailPage({
   onSubmitApplication,
 }: JobDetailPageProps) {
   const [fullName, setFullName] = useState(profile.fullName);
-  const [email, setEmail] = useState(profile.email);
   const [phone, setPhone] = useState(profile.phone);
   const [applicantLocation, setApplicantLocation] = useState('');
   const [whatsapp, setWhatsapp] = useState(profile.phone);
@@ -49,7 +47,6 @@ export function JobDetailPage({
 
   useEffect(() => {
     setFullName(profile.fullName);
-    setEmail(profile.email);
     setPhone(profile.phone);
     setApplicantLocation('');
     setWhatsapp(profile.phone);
@@ -79,17 +76,12 @@ export function JobDetailPage({
       setErrorMsg('Fadlan geli lambarkaaga WhatsApp oo sax ah.');
       return;
     }
-    if (!email.includes('@') || email.trim().length < 5) {
-      setErrorMsg('Fadlan geli iimayl sax ah.');
-      return;
-    }
 
     setSubmitting(true);
     try {
       await onSubmitApplication({
         job,
         fullName: fullName.trim(),
-        email: email.trim(),
         phone: phone.trim(),
         applicantLocation: applicantLocation.trim(),
         whatsapp: whatsapp.trim(),
@@ -141,27 +133,8 @@ export function JobDetailPage({
                   {job.title}
                 </h1>
                 <p className="text-base text-[#ECF0FF]">
-                  {job.companyName} · {job.city} · {job.employmentType}
+                  {job.companyName} · {job.city} · {job.category} · {job.employmentType}
                 </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="px-4 py-2.5 rounded-lg bg-[#FDFCFF] text-[#0B1C30]">
-                <span className="block text-xs font-semibold text-[#44474E]">
-                  Mushaharka
-                </span>
-                <span className="font-mono text-[13px] font-medium text-[#0F2547] tabular-nums">
-                  {job.salary}
-                </span>
-              </div>
-              <div className="px-4 py-2.5 rounded-lg bg-[#FFEEDE] text-[#472A00]">
-                <span className="block text-xs font-semibold">
-                  Dhammaadka Codsiga
-                </span>
-                <span className="font-mono text-[13px] font-medium tabular-nums">
-                  {job.deadline}
-                </span>
               </div>
             </div>
           </div>
@@ -369,26 +342,6 @@ export function JobDetailPage({
                       className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-[#FDFCFF] text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
                     />
                   </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="detail-email"
-                    className="text-sm font-semibold text-[#0B1C30]"
-                  >
-                    Iimaylka
-                  </label>
-                  <input
-                    id="detail-email"
-                    type="email"
-                    inputMode="email"
-                    required
-                    maxLength={160}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="axmed@example.so"
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#C5C6CF] bg-[#FDFCFF] text-[#0B1C30] text-base sm:text-sm focus:border-[#0F2547] focus:outline-none"
-                  />
                 </div>
 
                 <div className="flex flex-col gap-1.5">

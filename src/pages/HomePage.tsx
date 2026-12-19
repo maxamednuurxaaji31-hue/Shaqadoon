@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -25,22 +25,13 @@ interface HomePageProps {
   onToggleSave: (job: JobListing) => void;
 }
 
-const FILTER_CHIPS: { id: 'all' | JobCategory; label: string; isRemote?: boolean }[] = [
-  { id: 'all', label: 'Dhammaan' },
-  { id: 'IT', label: 'Farsamada IT' },
-  { id: 'Maaliyadda', label: 'Maaliyadda' },
-  { id: "Hay'adaha", label: "Hay'adaha (NGO)" },
-  { id: 'Remote', label: 'Shaqo Fog', isRemote: true },
-];
-
-type SortMode = 'recent' | 'salary';
-
-function parseMaxSalary(salary: string): number {
-  const matches = salary.match(/\d[\d,]*/g);
-  if (!matches || matches.length === 0) return 0;
-  const values = matches.map((m) => Number(m.replace(/,/g, '')) || 0);
-  return Math.max(...values);
-}
+const CATEGORY_LABELS: Record<string, string> = {
+  IT: 'Farsamada IT',
+  Maaliyadda: 'Maaliyadda',
+  "Hay'adaha": "Hay'adaha (NGO)",
+  Saadka: 'Saadka',
+  Remote: 'Shaqo Fog',
+};
 
 function JobPhotoThumb({
   job,
@@ -51,6 +42,10 @@ function JobPhotoThumb({
 }) {
   const [failed, setFailed] = useState(false);
   const resolvedSrc = useJobImageSrc(job.imageUrl);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [job.imageUrl]);
 
   return (
     <button
@@ -92,8 +87,26 @@ export function HomePage({
   const [keyword, setKeyword] = useState('');
   const [city, setCity] = useState('all');
   const [activeCategory, setActiveCategory] = useState<'all' | JobCategory>('all');
-  const [sortMode, setSortMode] = useState<SortMode>('recent');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+
+  const filterChips = useMemo(() => {
+    const chips: { id: string; label: string; isRemote?: boolean }[] = [
+      { id: 'all', label: 'Dhammaan' },
+    ];
+    const seen = new Set<string>(['all']);
+    jobs.forEach((j) => {
+      const cat = j.category.trim();
+      if (cat && !seen.has(cat)) {
+        seen.add(cat);
+        chips.push({
+          id: cat,
+          label: CATEGORY_LABELS[cat] || cat,
+          isRemote: cat.toLowerCase() === 'remote',
+        });
+      }
+    });
+    return chips;
+  }, [jobs]);
 
   const cityOptions = useMemo(() => {
     const base = ['Muqdisho', 'Hargeysa', 'Garoowe', 'Kismaayo', 'Remote'];
@@ -106,7 +119,7 @@ export function HomePage({
 
   const filteredJobs = useMemo(() => {
     const q = keyword.trim().toLowerCase();
-    const list = jobs.filter((job) => {
+    return jobs.filter((job) => {
       const matchCat =
         activeCategory === 'all' || job.category === activeCategory;
       const matchCity = city === 'all' || job.city === city;
@@ -114,17 +127,11 @@ export function HomePage({
         !q ||
         job.searchKeywords.toLowerCase().includes(q) ||
         job.title.toLowerCase().includes(q) ||
-        job.companyName.toLowerCase().includes(q);
+        job.companyName.toLowerCase().includes(q) ||
+        job.category.toLowerCase().includes(q);
       return matchCat && matchCity && matchQuery;
     });
-
-    if (sortMode === 'salary') {
-      return [...list].sort(
-        (a, b) => parseMaxSalary(b.salary) - parseMaxSalary(a.salary)
-      );
-    }
-    return list;
-  }, [jobs, activeCategory, city, keyword, sortMode]);
+  }, [jobs, activeCategory, city, keyword]);
 
   const hasActiveFilters =
     activeCategory !== 'all' ||
@@ -135,7 +142,6 @@ export function HomePage({
     setKeyword('');
     setCity('all');
     setActiveCategory('all');
-    setSortMode('recent');
   };
 
   const handleSearchSubmit = (e: FormEvent) => {
@@ -223,7 +229,7 @@ export function HomePage({
               role="group"
               aria-label="Shaandhaynta degdegga ah"
             >
-              {FILTER_CHIPS.map((chip) => {
+              {filterChips.map((chip) => {
                 const selected = activeCategory === chip.id;
                 return (
                   <button
@@ -311,53 +317,22 @@ export function HomePage({
                 Shaqooyinka Ugu Dambeeyay
               </h2>
               <p className="text-sm text-[#44474E] tabular-nums">
-                Waxaa la helay {filteredJobs.length} shaqo oo furan — ka eeg goobta shaqada, mushaharka, iyo waqtiga dhammaadka
+                Waxaa la helay {filteredJobs.length} shaqo oo furan — ka eeg goobta, qaybta, iyo nooca shaqada
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div
-                className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#E9EEF7]"
-                role="group"
-                aria-label="Kala hormari shaqooyinka"
-              >
-                <button
-                  type="button"
-                  aria-pressed={sortMode === 'recent'}
-                  onClick={() => setSortMode('recent')}
-                  className={`px-3 py-1.5 min-h-8 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                    sortMode === 'recent'
-                      ? 'bg-white text-[#0F2547] shadow-xs'
-                      : 'text-[#44474E] hover:text-[#0B1C30]'
-                  }`}
-                >
-                  Ugu Cusub
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={sortMode === 'salary'}
-                  onClick={() => setSortMode('salary')}
-                  className={`px-3 py-1.5 min-h-8 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                    sortMode === 'salary'
-                      ? 'bg-white text-[#0F2547] shadow-xs'
-                      : 'text-[#44474E] hover:text-[#0B1C30]'
-                  }`}
-                >
-                  Mushaharka Sare
-                </button>
-              </div>
-
-              {hasActiveFilters && (
+            {hasActiveFilters && (
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-9 rounded-lg border border-[#C5C6CF] bg-white text-[#0F2547] text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-[#ECF0FF] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-9 rounded-lg border border-[#C5C6CF] bg-white text-[#0F2547] text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-[#ECF0FF] transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Muuji Dhammaan</span>
                 </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {filteredJobs.length > 0 ? (
@@ -398,12 +373,6 @@ export function HomePage({
                               <span className="shrink-0">{job.city}</span>
                             </div>
                           </div>
-
-                          {job.tagLabel && (
-                            <span className="text-xs font-semibold text-[#B45309] shrink-0">
-                              {job.tagLabel}
-                            </span>
-                          )}
                         </div>
 
                         {/* Title */}
@@ -420,15 +389,13 @@ export function HomePage({
                           {job.summary}
                         </p>
 
-                        {/* Unboxed Salary & Schedule Metadata */}
-                        <div className="pt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#44474E] tabular-nums">
-                          <span className="font-mono text-[13px] font-semibold text-[#0F2547]">
-                            {job.salary}
+                        {/* Unboxed Category & Schedule Metadata */}
+                        <div className="pt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#44474E]">
+                          <span className="font-semibold text-[#0F2547]">
+                            {job.category}
                           </span>
                           <span aria-hidden="true">·</span>
                           <span>{job.employmentType}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>Dhammaadka: {job.deadline}</span>
                         </div>
                       </div>
                     </div>

@@ -69,7 +69,7 @@ export function handleFirestoreError(
 async function testConnection() {
   setLogLevel('error');
   try {
-    await getDoc(doc(db, 'test', 'connection'));
+    await getDoc(doc(db, 'meta', 'catalog'));
   } catch (error) {
     if (
       error instanceof Error &&
