@@ -19,11 +19,7 @@ interface TelegramStatusResponse {
   ok: boolean;
   configured?: boolean;
   tokenConfigured?: boolean;
-  adminChatConfigured?: boolean;
-  channelConfigured?: boolean;
-  applicationAlertsReady?: boolean;
-  applicationTargetSource?: 'admin' | 'private_channel_fallback' | 'none';
-  webhookSecretConfigured?: boolean;
+  chatConfigured?: boolean;
   botUsername?: string | null;
   botError?: string | null;
   lastNotifyAttempt?: LastNotifyAttempt | null;
@@ -135,7 +131,7 @@ export function TelegramSettingsPanel() {
           type: 'error',
           text:
             data.error ||
-            'Tijaabada ogeysiiska codsiga ma guuleysan. Hubi TELEGRAM_ADMIN_CHAT_ID.',
+            'Tijaabada ogeysiiska codsiga ma guuleysan. Hubi TELEGRAM_CHAT_ID.',
         });
       }
     } catch {
@@ -155,19 +151,9 @@ export function TelegramSettingsPanel() {
       note: 'Token-ka aad ka qaadatay @BotFather.',
     },
     {
-      name: 'TELEGRAM_ADMIN_CHAT_ID',
-      done: Boolean(status?.adminChatConfigured),
-      note: 'Chat ID-ga maamulka ee helaya ogeysiisyada Diwaanka.',
-    },
-    {
-      name: 'TELEGRAM_CHANNEL_ID',
-      done: Boolean(status?.channelConfigured),
-      note: 'Channel-ka shaqooyinka lagu daabacayo (@username ama -100...).',
-    },
-    {
-      name: 'TELEGRAM_WEBHOOK_SECRET',
-      done: Boolean(status?.webhookSecretConfigured),
-      note: 'Ikhtiyaari: eray sir ah (16+ xaraf) haddii aad webhook shiddo.',
+      name: 'TELEGRAM_CHAT_ID',
+      done: Boolean(status?.chatConfigured),
+      note: 'Chat ID-ga Telegram-ka helaya dalabaadka shaqada iyo shaqooyinka.',
     },
   ];
 
@@ -211,12 +197,7 @@ export function TelegramSettingsPanel() {
 
             <button
               type="button"
-              disabled={
-                testing ||
-                testingApp ||
-                loading ||
-                !(status?.applicationAlertsReady || status?.adminChatConfigured)
-              }
+              disabled={testing || testingApp || loading || !status?.configured}
               onClick={() => void handleTestApplicationAlert()}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg bg-[#F59E0B] text-[#2A1700] text-sm font-semibold hover:opacity-95 disabled:opacity-50"
             >
@@ -269,17 +250,6 @@ export function TelegramSettingsPanel() {
               )}
             </div>
 
-            {status?.configured && !status?.adminChatConfigured && status?.applicationTargetSource !== 'private_channel_fallback' && (
-              <div className="px-4 py-3 rounded-lg bg-[#FFEEDE] text-xs font-semibold text-[#472A00] leading-relaxed">
-                Digniin: <code className="font-mono">TELEGRAM_ADMIN_CHAT_ID</code> lama gelin. Si dalabaadka shaqada (Diwaanka) ugu soo dhacaan Telegram-kaaga gaarka ah, ku dar <code className="font-mono">TELEGRAM_ADMIN_CHAT_ID</code> gudaha Settings → Secrets.
-              </div>
-            )}
-
-            {status?.applicationTargetSource === 'private_channel_fallback' && (
-              <div className="px-4 py-3 rounded-lg bg-[#ECF0FF] text-xs font-semibold text-[#031B3D] leading-relaxed">
-                Dalabaadka shaqada waxay hadda toos ugu socdaan Chat ID-ga gaarka ah ee ku jira <code className="font-mono">TELEGRAM_CHANNEL_ID</code>. Waxaa ku habboon inaad sidoo kale ku darto <code className="font-mono">TELEGRAM_ADMIN_CHAT_ID</code>.
-              </div>
-            )}
 
             {status?.lastNotifyAttempt && (
               <div
@@ -338,25 +308,20 @@ export function TelegramSettingsPanel() {
             kuna qaado <code className="font-mono text-xs bg-[#F4F7FC] px-1.5 py-0.5 rounded">TELEGRAM_BOT_TOKEN</code>.
           </li>
           <li>
-            Fur bot-kaaga cusub oo riix <strong className="text-[#0B1C30]">Start</strong> (si Telegram uu kuugu oggolaado farriin).
-            Kadib hel <strong className="text-[#0B1C30]">Chat ID</strong>-gaaga adigoo isticmaalaya <strong className="text-[#0B1C30]">@userinfobot</strong>.
+            Fur bot-kaaga cusub oo riix <strong className="text-[#0B1C30]">Start</strong>.
+            Kadib hel <code className="font-mono text-xs bg-[#F4F7FC] px-1.5 py-0.5 rounded">TELEGRAM_CHAT_ID</code> adigoo isticmaalaya <strong className="text-[#0B1C30]">@userinfobot</strong>.
           </li>
           <li>
-            Haddii aad rabto in shaqooyinka cusub lagu daabaco <strong className="text-[#0B1C30]">Channel</strong>,
-            ku dar bot-ka channel-ka kana dhig <strong className="text-[#0B1C30]">Administrator (Post Messages)</strong>,
-            kadib qor magaca channel-ka (tusaale: <code className="font-mono text-xs bg-[#F4F7FC] px-1.5 py-0.5 rounded">@shaqadoonjobs</code>) ama ID-ga <code className="font-mono text-xs bg-[#F4F7FC] px-1.5 py-0.5 rounded">-100...</code>.
+            Fur <strong className="text-[#0B1C30]">Settings → Secrets</strong> (ama <strong className="text-[#0B1C30]">Netlify Environment variables</strong>) oo ku dar oo keliya labada fura: <code className="font-mono text-xs bg-[#F4F7FC] px-1.5 py-0.5 rounded">TELEGRAM_BOT_TOKEN</code> iyo <code className="font-mono text-xs bg-[#F4F7FC] px-1.5 py-0.5 rounded">TELEGRAM_CHAT_ID</code>.
           </li>
           <li>
-            Fur <strong className="text-[#0B1C30]">Settings → Secrets</strong> oo ku dar magacyada sare (waligaa token-ka ha gelin koodhka ama foomamka bogga).
-          </li>
-          <li>
-            Ku soo noqo boggan oo riix <strong className="text-[#0B1C30]">Tijaabi Xiriirka</strong>. Intaa ka dib, codsi kasta oo cusub toos buu kuugu soo dhacayaa, shaqo kastana hal gujin ayaad ugu diri kartaa channel-ka.
+            Ku soo noqo boggan oo riix <strong className="text-[#0B1C30]">Tijaabi Xiriirka</strong> ama <strong className="text-[#0B1C30]">Tijaabi Codsiga</strong>. Intaa ka dib, dalab kasta oo shaqo si toos ah ayuu ugu soo dhacayaa Telegram-kaaga.
           </li>
         </ol>
 
         <div className="p-3.5 rounded-lg bg-[#ECF0FF] text-xs text-[#031B3D] leading-relaxed">
           <strong>Maxaa looga hortagay iska hor imaadka (409 Conflict)?</strong> Nidaamkani ma isticmaalo{' '}
-          <code className="font-mono">getUpdates</code> polling — wuxuu kaliya adeegsadaa diritaan server-side ah oo ammaan ah iyo webhook sir leh (<code className="font-mono">/api/telegram/webhook</code>). Haddii sawir shaqo uusan Telegram ka furmi karin, wuxuu si toos ah ugu beddelayaa qoraal nadiif ah si aanay farriintu u baaqan.
+          <code className="font-mono">getUpdates</code> polling — wuxuu kaliya adeegsadaa diritaan server-side ah oo ammaan ah. Haddii sawir ama badhan uusan Telegram ka furmi karin, wuxuu si toos ah ugu beddelayaa qoraal nadiif ah si aanay farriintu u baaqan.
         </div>
       </div>
     </div>

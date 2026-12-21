@@ -153,25 +153,9 @@ function cleanEnvValue(raw?: string): string {
 function getTelegramEnv() {
   return {
     token: cleanEnvValue(process.env.TELEGRAM_BOT_TOKEN),
-    adminChatId: cleanEnvValue(process.env.TELEGRAM_ADMIN_CHAT_ID),
-    channelId: cleanEnvValue(process.env.TELEGRAM_CHANNEL_ID),
-    webhookSecret: cleanEnvValue(process.env.TELEGRAM_WEBHOOK_SECRET),
+    chatId: cleanEnvValue(process.env.TELEGRAM_CHAT_ID),
     appUrl: cleanEnvValue(process.env.APP_URL),
   };
-}
-
-function resolveApplicationChatId(env: ReturnType<typeof getTelegramEnv>): {
-  chatId: string;
-  source: 'admin' | 'private_channel_fallback' | 'none';
-} {
-  if (env.adminChatId) {
-    return { chatId: env.adminChatId, source: 'admin' };
-  }
-  // Safe fallback ONLY when TELEGRAM_CHANNEL_ID is a private numeric user chat ID (never a public @channel or -100 group/channel)
-  if (/^\d{5,20}$/.test(env.channelId)) {
-    return { chatId: env.channelId, source: 'private_channel_fallback' };
-  }
-  return { chatId: '', source: 'none' };
 }
 
 interface LastNotifyStatus {
@@ -371,8 +355,7 @@ async function sendApplicationAlertToTelegram(
     buttons.push({ text: '📋 Fur Maamulka', url: safeAppUrl });
   }
 
-  const targetChat = resolveApplicationChatId(env);
-  if (!targetChat.chatId) {
+  if (!env.chatId) {
     return {
       ok: false,
       error_code: 400,
@@ -382,7 +365,7 @@ async function sendApplicationAlertToTelegram(
 
   return sendTelegramMessageWithFallback(
     env.token,
-    targetChat.chatId,
+    env.chatId,
     lines.join('\n'),
     buttons.length > 0 ? { inline_keyboard: [buttons] } : undefined
   );
@@ -408,13 +391,6 @@ function translateTelegramError(code?: number, description?: string): string {
   return description
     ? `Telegram ayaa diiday codsiga: ${description}`
     : 'Xiriirka Telegram wuu fashilmay. Fadlan mar kale isku day.';
-}
-
-function timingSafeMatch(expected: string, provided: string): boolean {
-  const a = Buffer.from(expected, 'utf8');
-  const b = Buffer.from(provided, 'utf8');
-  if (a.length === 0 || a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
 }
 
 // Bounded in-memory rate limit for public application alert forwarding
@@ -454,11 +430,8 @@ async function startServer() {
 
     const env = getTelegramEnv();
     const tokenConfigured = env.token.length > 10;
-    const adminChatConfigured = env.adminChatId.length > 0;
-    const channelConfigured = env.channelId.length > 0;
-    const appTarget = resolveApplicationChatId(env);
-    const applicationAlertsReady = tokenConfigured && appTarget.source !== 'none';
-    const webhookSecretConfigured = env.webhookSecret.length >= 16;
+    const chatConfigured = env.chatId.length > 0;
+    const configured = tokenConfigured && chatConfigured;
 
     let botUsername: string | null = null;
     let botError: string | null = null;
@@ -481,13 +454,9 @@ async function startServer() {
 
     res.json({
       ok: true,
-      configured: tokenConfigured && (adminChatConfigured || channelConfigured),
+      configured,
       tokenConfigured,
-      adminChatConfigured,
-      channelConfigured,
-      applicationAlertsReady,
-      applicationTargetSource: appTarget.source,
-      webhookSecretConfigured,
+      chatConfigured,
       botUsername,
       botError,
       lastNotifyAttempt,
@@ -511,11 +480,10 @@ async function startServer() {
       return;
     }
 
-    const targetChat = env.adminChatId || env.channelId;
-    if (!targetChat) {
+    if (!env.chatId) {
       res.status(400).json({
         ok: false,
-        error: 'Fadlan geli TELEGRAM_ADMIN_CHAT_ID ama TELEGRAM_CHANNEL_ID.',
+        error: 'TELEGRAM_CHAT_ID lama gelin Settings -> Secrets.',
       });
       return;
     }
@@ -537,7 +505,7 @@ async function startServer() {
       ].join('\n');
 
       const sent = await callTelegramApi(env.token, 'sendMessage', {
-        chat_id: targetChat,
+        chat_id: env.chatId,
         text,
         parse_mode: 'HTML',
         disable_web_page_preview: true,
@@ -554,10 +522,7 @@ async function startServer() {
       res.json({
         ok: true,
         botUsername: me.result?.username || null,
-        usedTarget: env.adminChatId ? 'admin' : 'channel',
-        message: env.adminChatId
-          ? 'Farriinta tijaabada si guul leh ayaa loogu diray Telegram!'
-          : 'Farriinta tijaabada waxaa loo diray Channel-ka, laakiin TELEGRAM_ADMIN_CHAT_ID lama gelin (ogeysiisyada codsiyadu waxay u baahan yihiin TELEGRAM_ADMIN_CHAT_ID).',
+        message: 'Farriinta tijaabada si guul leh ayaa loogu diray Telegram!',
       });
     } catch {
       res.status(502).json({
@@ -583,13 +548,11 @@ async function startServer() {
       });
       return;
     }
-    const appTarget = resolveApplicationChatId(env);
-    if (!appTarget.chatId) {
-      recordNotifyAttempt(false, 'TELEGRAM_ADMIN_CHAT_ID lama gelin.', 'test');
+    if (!env.chatId) {
+      recordNotifyAttempt(false, 'TELEGRAM_CHAT_ID lama gelin.', 'test');
       res.status(400).json({
         ok: false,
-        error:
-          'TELEGRAM_ADMIN_CHAT_ID lama gelin Settings -> Secrets. Ogeysiisyada codsiyada shaqada (Diwaanka) waxay u baahan yihiin Chat ID-gaaga gaarka ah.',
+        error: 'TELEGRAM_CHAT_ID lama gelin Settings -> Secrets.',
       });
       return;
     }
@@ -641,14 +604,14 @@ async function startServer() {
     }
 
     const env = getTelegramEnv();
-    const targetChat = env.channelId || env.adminChatId;
-    if (!env.token || !targetChat) {
+    if (!env.token || !env.chatId) {
       res.status(400).json({
         ok: false,
-        error: 'Marka hore ku dar TELEGRAM_BOT_TOKEN iyo TELEGRAM_CHANNEL_ID (ama TELEGRAM_ADMIN_CHAT_ID) gudaha Secrets.',
+        error: 'Marka hore ku dar TELEGRAM_BOT_TOKEN iyo TELEGRAM_CHAT_ID gudaha Secrets.',
       });
       return;
     }
+    const targetChat = env.chatId;
 
     const body = (req.body || {}) as Record<string, unknown>;
     const title = clampText(body.title, 140);
@@ -735,13 +698,10 @@ async function startServer() {
     }
 
     const env = getTelegramEnv();
-    const appTarget = resolveApplicationChatId(env);
-    if (!env.token || !appTarget.chatId) {
+    if (!env.token || !env.chatId) {
       recordNotifyAttempt(
         false,
-        !env.token
-          ? 'TELEGRAM_BOT_TOKEN lama gelin.'
-          : 'TELEGRAM_ADMIN_CHAT_ID lama gelin.',
+        !env.token ? 'TELEGRAM_BOT_TOKEN lama gelin.' : 'TELEGRAM_CHAT_ID lama gelin.',
         'application'
       );
       // Return 200 configured:false so applications work cleanly with zero console errors before bot setup
@@ -794,61 +754,6 @@ async function startServer() {
     }
   });
 
-  // 5) Optional Webhook endpoint (eliminates getUpdates 409 Conflict completely)
-  app.post('/api/telegram/webhook', async (req: Request, res: Response) => {
-    const env = getTelegramEnv();
-    const providedSecret = String(req.headers['x-telegram-bot-api-secret-token'] || '');
-    if (
-      !env.token ||
-      env.webhookSecret.length < 16 ||
-      !timingSafeMatch(env.webhookSecret, providedSecret)
-    ) {
-      res.status(401).json({ ok: false });
-      return;
-    }
-
-    const update = (req.body || {}) as {
-      message?: { chat?: { id?: number | string }; text?: string };
-    };
-    const chatId = update.message?.chat?.id;
-    const rawText = clampText(update.message?.text, 200);
-
-    // Acknowledge immediately to prevent Telegram retry loops
-    res.json({ ok: true });
-
-    if (!chatId || !rawText.startsWith('/')) return;
-
-    const command = rawText.split(/\s+/)[0].toLowerCase().split('@')[0];
-    if (command === '/start' || command === '/help') {
-      const safeAppUrl = getSafePublicHttpsUrl(env.appUrl);
-      const replyLines = [
-        'Ku soo dhowow <b>Shaqadoon Bot</b>! 👋',
-        '',
-        'Bot-kan wuxuu ku xiran yahay website-ka <b>Shaqadoon</b>:',
-        '• Waxaad ku helaysaa ogeysiis marka codsi cusub soo dhaco (Diwaanka).',
-        '• Maamulku wuxuu toos uga daabici karaa shaqooyin cusub.',
-        '',
-        `Chat ID-gaaga (haddii aad u baahan tahay): <code>${escapeHtml(String(chatId))}</code>`,
-      ];
-      try {
-        await callTelegramApi(env.token, 'sendMessage', {
-          chat_id: chatId,
-          text: replyLines.join('\n'),
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-          ...(safeAppUrl
-            ? {
-                reply_markup: {
-                  inline_keyboard: [[{ text: '🌐 Fur Shaqadoon', url: safeAppUrl }]],
-                },
-              }
-            : {}),
-        });
-      } catch {
-        // Ignore outbound reply failure after webhook ack
-      }
-    }
-  });
 
   if (NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');

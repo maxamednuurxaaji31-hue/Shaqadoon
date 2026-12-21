@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { Briefcase, LogOut, Menu, UserCheck, X } from 'lucide-react';
+import { Briefcase, LogOut, Menu, X } from 'lucide-react';
 import { PageView } from '../types';
 
 interface NavbarProps {
   currentPage: PageView;
   onNavigate: (page: PageView) => void;
   isSignedIn: boolean;
-  onSignIn: () => void;
   onSignOut: () => void;
 }
 
@@ -20,7 +19,6 @@ export function Navbar({
   currentPage,
   onNavigate,
   isSignedIn,
-  onSignIn,
   onSignOut,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -70,9 +68,13 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Zone 3: Auth action + Mobile website menu toggle */}
-        <div className="flex items-center gap-2 shrink-0">
-          {isSignedIn ? (
+        {/* Zone 3: Sign-out (when active) + Mobile website menu toggle */}
+        <div
+          className={`flex items-center gap-2 shrink-0 ${
+            isSignedIn ? '' : 'md:hidden'
+          }`}
+        >
+          {isSignedIn && (
             <button
               type="button"
               onClick={onSignOut}
@@ -80,15 +82,6 @@ export function Navbar({
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
               <span>Ka bax</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onSignIn}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 md:px-4 py-2 min-h-[44px] md:min-h-10 rounded-lg bg-[#F59E0B] text-[#2A1700] text-xs md:text-sm font-semibold whitespace-nowrap shrink-0 hover:opacity-95 transition-opacity duration-150"
-            >
-              <UserCheck className="w-4 h-4" aria-hidden="true" />
-              <span>Soo Gal</span>
             </button>
           )}
 

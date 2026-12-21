@@ -64,9 +64,6 @@ function ShaqadoonShell() {
         currentPage={currentPage}
         onNavigate={navigateTo}
         isSignedIn={Boolean(user)}
-        onSignIn={() => {
-          void signInWithGoogle();
-        }}
         onSignOut={() => {
           void signOutUser();
         }}
