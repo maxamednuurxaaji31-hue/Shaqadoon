@@ -14,7 +14,12 @@ import {
 } from 'firebase/firestore/lite';
 import { useAuth } from '../context/AuthContext';
 import { DEFAULT_CHECKLIST_IDS, JOBS_DATA } from '../data/shaqadoonData';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import {
+  db,
+  handleFirestoreError,
+  isTransientNetworkError,
+  OperationType,
+} from '../firebase';
 import {
   ApplicationStatus,
   JobApplication,
@@ -105,6 +110,21 @@ function formatDateLabel(date: Date): string {
   return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
+async function withNetworkRetry<T>(operation: () => Promise<T>): Promise<T> {
+  try {
+    return await operation();
+  } catch (error) {
+    if (!isTransientNetworkError(error)) {
+      throw error;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      throw error;
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, 1200));
+    return operation();
+  }
+}
+
 function mapDocToJobListing(id: string, d: Record<string, unknown>): JobListing {
   const responsibilities = Array.isArray(d.responsibilities)
     ? d.responsibilities.map(String).filter(Boolean)
@@ -156,6 +176,8 @@ export function useShaqadoonStore() {
 
   const [applications, setApplications] = useState<JobApplication[]>([]);
   const [loadingApplications, setLoadingApplications] = useState(false);
+  const [applicationsError, setApplicationsError] = useState<string | null>(null);
+  const jobsLoadFailedRef = useRef(false);
 
   const [savedJobs, setSavedJobs] = useState<SavedJob[]>(() =>
     readLocalStorage<SavedJob[]>(LOCAL_SAVED_KEY, DEFAULT_LOCAL_SAVED)
@@ -182,7 +204,8 @@ export function useShaqadoonStore() {
     setLoadingJobs(true);
     try {
       const jobsQuery = query(collection(db, 'jobs'), limit(50));
-      const jobsSnap = await getDocs(jobsQuery);
+      const jobsSnap = await withNetworkRetry(() => getDocs(jobsQuery));
+      jobsLoadFailedRef.current = false;
 
       if (jobsSnap.docs.length > 0) {
         const sorted = [...jobsSnap.docs]
@@ -196,7 +219,9 @@ export function useShaqadoonStore() {
         return;
       }
 
-      const catalogSnap = await getDoc(doc(db, 'meta', 'catalog'));
+      const catalogSnap = await withNetworkRetry(() =>
+        getDoc(doc(db, 'meta', 'catalog'))
+      );
       if (catalogSnap.exists()) {
         setJobs([]);
         return;
@@ -237,10 +262,14 @@ export function useShaqadoonStore() {
       setJobs(JOBS_DATA);
     } catch (error) {
       setJobs((prev) => (prev.length > 0 ? prev : JOBS_DATA));
-      try {
-        handleFirestoreError(error, OperationType.LIST, 'jobs');
-      } catch {
-        // Already logged inside handleFirestoreError; keep UI usable
+      if (isTransientNetworkError(error)) {
+        jobsLoadFailedRef.current = true;
+      } else {
+        try {
+          handleFirestoreError(error, OperationType.LIST, 'jobs');
+        } catch {
+          // Already logged inside handleFirestoreError; keep UI usable
+        }
       }
     } finally {
       setLoadingJobs(false);
@@ -255,12 +284,14 @@ export function useShaqadoonStore() {
   const loadAdminApplications = useCallback(async () => {
     if (!isAdmin) {
       setApplications([]);
+      setApplicationsError(null);
       return;
     }
     setLoadingApplications(true);
+    setApplicationsError(null);
     try {
       const appsQuery = query(collection(db, 'applications'), limit(200));
-      const appsSnap = await getDocs(appsQuery);
+      const appsSnap = await withNetworkRetry(() => getDocs(appsQuery));
       const nextApps: JobApplication[] = [...appsSnap.docs]
         .sort((a, b) => {
           const ta = a.data().createdAt?.toMillis?.() ?? 0;
@@ -292,11 +323,19 @@ export function useShaqadoonStore() {
           };
         });
       setApplications(nextApps);
+      setApplicationsError(null);
     } catch (error) {
-      try {
-        handleFirestoreError(error, OperationType.LIST, 'applications');
-      } catch {
-        // Already logged inside handleFirestoreError
+      if (isTransientNetworkError(error)) {
+        setApplicationsError(
+          'Xiriirka internetka ayaa go’ay intii Diwaanka la soo dejinayay. Fadlan hubi khadkaaga oo isku day mar kale.'
+        );
+      } else {
+        setApplicationsError('Diwaanka codsiyada lama soo dejin karin hadda.');
+        try {
+          handleFirestoreError(error, OperationType.LIST, 'applications');
+        } catch {
+          // Already logged inside handleFirestoreError
+        }
       }
     } finally {
       setLoadingApplications(false);
@@ -307,6 +346,21 @@ export function useShaqadoonStore() {
     if (!authReady) return;
     void loadAdminApplications();
   }, [authReady, loadAdminApplications]);
+
+  // Auto-retry failed background loads once connectivity returns
+  useEffect(() => {
+    if (!authReady || typeof window === 'undefined') return;
+    const handleOnline = () => {
+      if (jobsLoadFailedRef.current) {
+        void loadJobsFromFirestore();
+      }
+      if (isAdmin && applicationsError) {
+        void loadAdminApplications();
+      }
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [authReady, isAdmin, applicationsError, loadJobsFromFirestore, loadAdminApplications]);
 
   // Sync saved jobs for signed-in users
   useEffect(() => {
@@ -322,7 +376,7 @@ export function useShaqadoonStore() {
       where('ownerId', '==', uid),
       limit(50)
     );
-    void getDocs(savedQuery)
+    void withNetworkRetry(() => getDocs(savedQuery))
       .then((savedSnap) => {
         if (cancelled) return;
         const nextSaved: SavedJob[] = savedSnap.docs.map((docSnap) => {
@@ -339,6 +393,7 @@ export function useShaqadoonStore() {
         setSavedJobs(nextSaved);
       })
       .catch((error) => {
+        if (cancelled || isTransientNetworkError(error)) return;
         try {
           handleFirestoreError(error, OperationType.LIST, 'savedJobs');
         } catch {
@@ -725,6 +780,7 @@ export function useShaqadoonStore() {
     loadingJobs,
     applications,
     loadingApplications,
+    applicationsError,
     savedJobs,
     savedJobIdSet,
     appliedJobIdSet,

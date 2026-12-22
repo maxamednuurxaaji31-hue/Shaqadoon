@@ -54,6 +54,7 @@ interface AdminPageProps {
   loadingJobs: boolean;
   applications: JobApplication[];
   loadingApplications: boolean;
+  applicationsError?: string | null;
   onSignIn: () => void;
   onSignOut: () => void;
   onExploreJobs: () => void;
@@ -643,6 +644,7 @@ export function AdminPage({
   loadingJobs,
   applications,
   loadingApplications,
+  applicationsError,
   onSignIn,
   onSignOut,
   onExploreJobs,
@@ -1080,6 +1082,23 @@ export function AdminPage({
                 </button>
               </div>
 
+              {applicationsError && (
+                <div className="p-4 rounded-xl bg-[#FFEEDE] border border-[#F6C8A0] text-[#BA1A1A] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start gap-2.5 text-sm font-semibold">
+                    <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>{applicationsError}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onRefreshDiwaanka}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg bg-[#0F2547] text-white text-xs font-semibold shrink-0 hover:opacity-90"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Isku day mar kale</span>
+                  </button>
+                </div>
+              )}
+
               {/* Mobile Diwaanka Applicant Cards */}
               <div className="md:hidden flex flex-col gap-3">
                 {loadingApplications ? (
@@ -1091,7 +1110,9 @@ export function AdminPage({
                   ))
                 ) : filteredApplications.length === 0 ? (
                   <div className="p-6 rounded-xl border border-[#C5C6CF] bg-[#FDFCFF] text-center text-sm text-[#44474E]">
-                    Weli wax codsi ah lagama helin Diwaanka. Marka dadku foomka shaqada soo buuxiyaan, xogtoodu waxay si toos ah ugu soo dhacaysaa halkan.
+                    {applicationsError
+                      ? 'Diwaanka lama soo dejin karin. Fadlan riix "Isku day mar kale" ee kor ku xusan.'
+                      : 'Weli wax codsi ah lagama helin Diwaanka. Marka dadku foomka shaqada soo buuxiyaan, xogtoodu waxay si toos ah ugu soo dhacaysaa halkan.'}
                   </div>
                 ) : (
                   filteredApplications.map((app, index) => {
@@ -1283,7 +1304,9 @@ export function AdminPage({
                             colSpan={8}
                             className="py-10 px-4 text-center text-sm text-[#44474E]"
                           >
-                            Weli wax codsi ah lagama helin Diwaanka. Marka dadku foomka shaqada soo buuxiyaan, xogtoodu waxay si toos ah ugu soo dhacaysaa jadwalkan.
+                            {applicationsError
+                              ? 'Diwaanka lama soo dejin karin. Fadlan riix "Isku day mar kale" ee kor ku xusan.'
+                              : 'Weli wax codsi ah lagama helin Diwaanka. Marka dadku foomka shaqada soo buuxiyaan, xogtoodu waxay si toos ah ugu soo dhacaysaa jadwalkan.'}
                           </td>
                         </tr>
                       ) : (

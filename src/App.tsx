@@ -18,6 +18,7 @@ function ShaqadoonShell() {
     loadingJobs,
     applications,
     loadingApplications,
+    applicationsError,
     savedJobIdSet,
     appliedJobIdSet,
     profile,
@@ -113,6 +114,7 @@ function ShaqadoonShell() {
             loadingJobs={loadingJobs}
             applications={applications}
             loadingApplications={loadingApplications}
+            applicationsError={applicationsError}
             onSignIn={() => {
               void signInWithGoogle();
             }}

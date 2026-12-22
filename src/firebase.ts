@@ -66,6 +66,39 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
+export function isTransientNetworkError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') {
+    const text = String(error || '').toLowerCase();
+    return (
+      text.includes('network-request-failed') ||
+      text.includes('failed to fetch') ||
+      text.includes('the client is offline') ||
+      text.includes('networkerror')
+    );
+  }
+  const code =
+    'code' in error && typeof (error as { code?: unknown }).code === 'string'
+      ? (error as { code: string }).code.toLowerCase()
+      : '';
+  const message =
+    'message' in error &&
+    typeof (error as { message?: unknown }).message === 'string'
+      ? (error as { message: string }).message.toLowerCase()
+      : '';
+
+  return (
+    code === 'auth/network-request-failed' ||
+    code === 'unavailable' ||
+    code === 'deadline-exceeded' ||
+    message.includes('auth/network-request-failed') ||
+    message.includes('network-request-failed') ||
+    message.includes('failed to fetch') ||
+    message.includes('networkerror') ||
+    message.includes('the client is offline') ||
+    message.includes('err_internet_disconnected')
+  );
+}
+
 async function testConnection() {
   setLogLevel('error');
   try {
@@ -73,8 +106,7 @@ async function testConnection() {
   } catch (error) {
     if (
       error instanceof Error &&
-      (error.message.includes('the client is offline') ||
-        error.message.includes('Failed to fetch'))
+      error.message.includes('the client is offline')
     ) {
       console.error('Please check your Firebase configuration.');
     }
